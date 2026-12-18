@@ -1310,6 +1310,7 @@ img {
 }
 
 .cm-service-pill-content {
+  display: inline-block;
   font-size: 0.82rem;
   font-weight: 600;
   padding: 0.45rem 1rem;
@@ -4390,5 +4391,54 @@ body.portfon-theme .cm-btn-submit:hover {
 
   .pf-sapphire-meta {
     gap: 0.85rem 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .pf-stage-box {
+    width: clamp(255px, 78vw, 330px);
+    height: clamp(340px, 98vw, 430px);
+  }
+
+  .pf-backdrop-text {
+    top: 11%;
+    font-size: clamp(3.15rem, 15.5vw, 4.75rem);
+  }
+
+  .pf-pill {
+    font-size: 0.78rem;
+    padding: 0.48rem 0.95rem;
+  }
+
+  .pf-pill-left {
+    left: -4px;
+    top: 50%;
+  }
+
+  .pf-pill-right {
+    right: -4px;
+    top: 18%;
+  }
+
+  .pf-about-photo-card {
+    height: clamp(340px, 102vw, 420px);
+    max-width: 100%;
+  }
+
+  .pf-work-card-top {
+    gap: 0.75rem;
+  }
+
+  .pf-footer-nav-grid {
+    gap: 0.7rem;
+  }
+
+  .pf-footer-nav-card {
+    min-height: 92px;
+    padding: 1rem;
+  }
+
+  .cm-contact-info-sub {
+    word-break: break-word;
   }
 }
