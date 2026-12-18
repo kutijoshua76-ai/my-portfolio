@@ -127,7 +127,7 @@ const setupCopyEmail = () => {
   }
 };
 
-// Optional Web3Forms Access Key (recommended zero-activation alternative: https://web3forms.com)
+// Web3Forms Access Key loaded strictly from environment variable (.env locally / Vercel Environment Variables)
 const WEB3FORMS_ACCESS_KEY = (import.meta.env?.VITE_WEB3FORMS_ACCESS_KEY || '').trim();
 
 // Contact Form Handler with Verified Direct Email Delivery to kutijoshua76@gmail.com
@@ -245,27 +245,28 @@ const setupContactForm = () => {
     }
 
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 12000);
+    const timeoutId = setTimeout(() => controller.abort(), 25000);
 
     try {
-      // Primary Option 1: Web3Forms (if configured with VITE_WEB3FORMS_ACCESS_KEY)
+      // Primary: Web3Forms via FormData (no CORS preflight, works on localhost & Vercel)
       if (WEB3FORMS_ACCESS_KEY) {
+        const w3FormData = new FormData();
+        w3FormData.append('access_key', WEB3FORMS_ACCESS_KEY);
+        w3FormData.append('subject', `New Project Inquiry from ${name} (${projectType})`);
+        w3FormData.append('from_name', name);
+        w3FormData.append('name', name);
+        w3FormData.append('email', email);
+        w3FormData.append('replyto', email);
+        w3FormData.append('project_focus', projectType);
+        w3FormData.append('message', formattedBody);
+
         const w3Res = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
           signal: controller.signal,
           headers: {
-            'Content-Type': 'application/json',
             'Accept': 'application/json'
           },
-          body: JSON.stringify({
-            access_key: WEB3FORMS_ACCESS_KEY,
-            subject: `New Project Inquiry from ${name} (${projectType})`,
-            from_name: name,
-            email,
-            replyto: email,
-            project_focus: projectType,
-            message: formattedBody
-          })
+          body: w3FormData
         });
 
         clearTimeout(timeoutId);
