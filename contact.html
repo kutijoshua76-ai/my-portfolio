@@ -11,56 +11,58 @@
   <link rel="stylesheet" href="./src/style.css" />
 </head>
 
-<body>
+<body class="portfon-theme">
 
-  <!-- Creative Mints Header -->
-  <header class="cm-header">
-    <a href="index.html" class="cm-logo">
-      <span>Josh</span><span class="cm-logo-symbol">&reg;</span>
+  <!-- Portfon Modern Studio Header (Matches Home & Shrinks on Scroll) -->
+  <header class="pf-header">
+    <a href="index.html" class="pf-logo">
+      <span class="pf-logo-icon">J</span>
+      <span class="pf-logo-text">Josh<span class="cm-logo-symbol">&reg;</span></span>
     </a>
 
-    <nav class="cm-nav-center">
-      <a href="index.html" class="cm-nav-link">Home</a>
-      <a href="about.html" class="cm-nav-link">About</a>
-      <a href="projects.html" class="cm-nav-link">Work</a>
-      <a href="contact.html" class="cm-nav-link active">Contact</a>
+    <nav class="pf-nav">
+      <a href="index.html" class="pf-nav-link">Home</a>
+      <a href="about.html" class="pf-nav-link">About</a>
+      <a href="projects.html" class="pf-nav-link">Work</a>
+      <a href="contact.html" class="pf-nav-link active">Contact</a>
     </nav>
 
-    <div class="cm-nav-actions">
-      <a href="contact.html" class="cm-btn-nav">
-        <span>Get in touch</span>
-        <i class="fas fa-arrow-right cm-btn-icon-small"></i>
+    <div class="pf-nav-actions">
+      <span class="pf-nav-divider" aria-hidden="true"></span>
+      <a href="#contact-form" class="pf-touch-combo">
+        <span class="pf-btn-touch">Get In Touch</span>
+        <span class="pf-btn-arrow"><i class="fas fa-arrow-right"></i></span>
       </a>
-      <button class="cm-mobile-toggle" aria-label="Toggle Navigation Menu">
+      <button class="pf-mobile-toggle" aria-label="Toggle Navigation Menu">
         <i class="fas fa-bars"></i>
       </button>
     </div>
   </header>
 
   <!-- Mobile Menu Overlay -->
-  <div class="cm-mobile-menu">
-    <a href="index.html" class="cm-mobile-link">Home</a>
-    <a href="about.html" class="cm-mobile-link">About</a>
-    <a href="projects.html" class="cm-mobile-link">Work</a>
-    <a href="contact.html" class="cm-mobile-link active">Contact</a>
+  <div class="pf-mobile-menu">
+    <a href="index.html" class="pf-mobile-link">Home</a>
+    <a href="about.html" class="pf-mobile-link">About</a>
+    <a href="projects.html" class="pf-mobile-link">Work</a>
+    <a href="contact.html" class="pf-mobile-link active">Contact</a>
   </div>
 
   <!-- Contact Section -->
-  <main class="cm-section cm-contact-hero">
-    <div class="cm-container">
+  <main class="pf-contact-page">
+    <div class="pf-contact-container">
       
       <!-- Section Header -->
-      <div class="cm-section-header reveal">
-        <div class="cm-section-tag">
-          <i class="fas fa-paper-plane"></i> Direct Inquiries
+      <div class="pf-work-header reveal">
+        <div class="pf-work-eyebrow">
+          <i class="fas fa-asterisk"></i> Direct Inquiries
         </div>
-        <h1 class="cm-section-title">Let's build something <span class="highlight">remarkable</span> together.</h1>
-        <p class="cm-section-desc">
+        <h1 class="pf-work-title">Let's build something <span class="pf-about-highlight">remarkable</span> together.</h1>
+        <p class="pf-work-subtitle">
           Have an exciting project, a new venture, or an engineering role? Reach out through your preferred channel or send a direct project inquiry below.
         </p>
       </div>
 
-      <div class="cm-contact-grid">
+      <div class="pf-contact-grid">
 
         <!-- Left Channels Pane -->
         <div class="cm-contact-channels reveal">
@@ -72,7 +74,7 @@
             </div>
             <div class="cm-contact-info-text">
               <span class="cm-contact-info-title">WhatsApp Chat</span>
-              <span class="cm-contact-info-sub">Instant messaging & quick calls</span>
+              <span class="cm-contact-info-sub">Instant messaging &amp; quick calls</span>
             </div>
             <i class="fas fa-arrow-right cm-contact-arrow"></i>
           </a>
@@ -84,7 +86,7 @@
             </div>
             <div class="cm-contact-info-text">
               <span class="cm-contact-info-title">LinkedIn Profile</span>
-              <span class="cm-contact-info-sub">Professional network & recommendations</span>
+              <span class="cm-contact-info-sub">Professional network &amp; recommendations</span>
             </div>
             <i class="fas fa-arrow-right cm-contact-arrow"></i>
           </a>
@@ -96,7 +98,7 @@
             </div>
             <div class="cm-contact-info-text">
               <span class="cm-contact-info-title">Twitter / X</span>
-              <span class="cm-contact-info-sub">Tech thoughts, updates & DMs</span>
+              <span class="cm-contact-info-sub">Tech thoughts, updates &amp; DMs</span>
             </div>
             <i class="fas fa-arrow-right cm-contact-arrow"></i>
           </a>
@@ -108,7 +110,7 @@
             </div>
             <div class="cm-contact-info-text">
               <span class="cm-contact-info-title">GitHub Repositories</span>
-              <span class="cm-contact-info-sub">Open-source code, commits & projects</span>
+              <span class="cm-contact-info-sub">Open-source code, commits &amp; projects</span>
             </div>
             <i class="fas fa-arrow-right cm-contact-arrow"></i>
           </a>
@@ -128,19 +130,23 @@
         </div>
 
         <!-- Right Inquiry Form Pane -->
-        <div class="cm-contact-form-card reveal">
+        <div id="contact-form" class="cm-contact-form-card reveal">
           <h2 class="cm-form-heading">Send a Project Inquiry</h2>
           <p class="cm-form-subtitle">Fill out the details below and I'll get back to you within 24 hours.</p>
 
-          <form id="cmContactForm">
+          <form id="cmContactForm" action="https://formsubmit.co/kutijoshua76@gmail.com" method="POST" novalidate>
+            <input type="hidden" name="_subject" value="New Project Inquiry from Portfolio" />
+            <input type="hidden" name="_template" value="table" />
+            <input type="hidden" name="_captcha" value="false" />
+
             <div class="cm-form-group">
               <label class="cm-form-label" for="clientName">Your Name / Organization</label>
               <input type="text" id="clientName" name="name" class="cm-form-input" placeholder="e.g. Alex Morgan / Acme Studio" required />
             </div>
 
             <div class="cm-form-group">
-              <label class="cm-form-label" for="clientEmail">Email Address</label>
-              <input type="email" id="clientEmail" name="email" class="cm-form-input" placeholder="e.g. alex@example.com" required />
+              <label class="cm-form-label" for="clientEmail">Your Email Address <span class="pf-label-note">(so I can reply back)</span></label>
+              <input type="email" id="clientEmail" name="email" class="cm-form-input" placeholder="e.g. yourname@gmail.com" autocomplete="email" required />
             </div>
 
             <div class="cm-form-group">
@@ -160,7 +166,7 @@
                 </label>
                 <label class="cm-service-pill-label">
                   <input type="radio" name="projectType" value="Consulting / Other" />
-                  <span class="cm-service-pill-content">Consulting & Other</span>
+                  <span class="cm-service-pill-content">Consulting &amp; Other</span>
                 </label>
               </div>
             </div>
@@ -174,6 +180,8 @@
               <span>Send Message</span>
               <i class="fas fa-paper-plane"></i>
             </button>
+
+            <div id="cmFormStatus" class="pf-form-status" role="status" aria-live="polite" hidden></div>
           </form>
         </div>
 
@@ -182,52 +190,61 @@
     </div>
   </main>
 
-  <!-- Footer -->
-  <footer class="cm-footer">
-    <div class="cm-container">
-      <div class="cm-footer-grid">
-        <div class="cm-footer-brand">
-          <a href="index.html" class="cm-logo">
-            <span>Josh</span><span class="cm-logo-symbol">&reg;</span>
-          </a>
-          <p class="cm-footer-brand-desc">
-            Designing and developing digital experiences that fuse engineering excellence with sophisticated visual design.
-          </p>
-        </div>
-
-        <div>
-          <h4 class="cm-footer-col-title">Navigation</h4>
-          <div class="cm-footer-links">
-            <a href="index.html" class="cm-footer-link">Home</a>
-            <a href="about.html" class="cm-footer-link">About & Philosophy</a>
-            <a href="projects.html" class="cm-footer-link">Selected Work</a>
-            <a href="contact.html" class="cm-footer-link">Get In Touch</a>
-          </div>
-        </div>
-
-        <div>
-          <h4 class="cm-footer-col-title">Social Channels</h4>
-          <div class="cm-footer-links">
-            <a href="https://www.linkedin.com/in/kuti-joshua-53532836b" target="_blank" rel="noopener" class="cm-footer-link">LinkedIn</a>
-            <a href="https://x.com/Josh34981" target="_blank" rel="noopener" class="cm-footer-link">Twitter / X</a>
-            <a href="https://github.com/kutijoshua76-ai" target="_blank" rel="noopener" class="cm-footer-link">GitHub</a>
-            <a href="https://wa.me/message/GCAQ5Q5MFRXKP1" target="_blank" rel="noopener" class="cm-footer-link">WhatsApp</a>
-          </div>
-        </div>
-
-        <div>
-          <h4 class="cm-footer-col-title">Direct Inquiries</h4>
-          <div class="cm-footer-links">
-            <a href="mailto:kutijoshua76@gmail.com" class="cm-footer-link">kutijoshua76@gmail.com</a>
-            <span class="cm-footer-link cm-text-faint-custom">All locations, Currently in Nigeria</span>
-            <span class="cm-footer-link cm-text-online-custom">&bull; Open for Contracts</span>
-          </div>
-        </div>
+  <!-- Sapphire Contact CTA & Footer -->
+  <footer class="pf-sapphire-footer">
+    <div class="pf-sapphire-container">
+      <div class="pf-sapphire-top reveal">
+        <h2 class="pf-sapphire-title">Ready To Start<br>Something Great?</h2>
+        <a href="https://wa.me/message/GCAQ5Q5MFRXKP1" target="_blank" rel="noopener" class="pf-sapphire-cta">
+          <span class="pf-sapphire-cta-label">Book a Call</span>
+          <span class="pf-sapphire-cta-arrow"><i class="fas fa-arrow-right"></i></span>
+        </a>
       </div>
 
-      <div class="cm-footer-bottom">
-        <p class="cm-footer-copy">&copy; 2025 Josh&reg;. Crafted with intention and code.</p>
-        <p class="cm-footer-copy">Built with passion @ JOSH</p>
+      <div class="pf-footer-nav-grid reveal">
+        <a href="index.html" class="pf-footer-nav-card">
+          <i class="fas fa-house"></i>
+          <span>Home</span>
+        </a>
+        <a href="about.html" class="pf-footer-nav-card">
+          <i class="fas fa-user"></i>
+          <span>About</span>
+        </a>
+        <a href="projects.html" class="pf-footer-nav-card">
+          <i class="fas fa-folder-open"></i>
+          <span>Portfolio</span>
+        </a>
+        <a href="contact.html" class="pf-footer-nav-card is-active">
+          <i class="fas fa-paper-plane"></i>
+          <span>Contact</span>
+        </a>
+      </div>
+
+      <div class="pf-sapphire-divider"></div>
+
+      <div class="pf-sapphire-bottom">
+        <p class="pf-sapphire-credit">Designed &amp; Developed By Josh</p>
+
+        <div class="pf-sapphire-socials">
+          <a href="https://www.linkedin.com/in/kuti-joshua-53532836b" target="_blank" rel="noopener" class="pf-sapphire-social-btn" aria-label="LinkedIn">
+            <i class="fab fa-linkedin-in"></i>
+          </a>
+          <a href="https://x.com/Josh34981" target="_blank" rel="noopener" class="pf-sapphire-social-btn" aria-label="Twitter X">
+            <i class="fab fa-x-twitter"></i>
+          </a>
+          <a href="https://github.com/kutijoshua76-ai" target="_blank" rel="noopener" class="pf-sapphire-social-btn" aria-label="GitHub">
+            <i class="fab fa-github"></i>
+          </a>
+          <a href="https://wa.me/message/GCAQ5Q5MFRXKP1" target="_blank" rel="noopener" class="pf-sapphire-social-btn" aria-label="WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+          </a>
+        </div>
+
+        <div class="pf-sapphire-meta">
+          <a href="mailto:kutijoshua76@gmail.com">kutijoshua76@gmail.com</a>
+          <span>Nigeria</span>
+          <span>Open for Contracts</span>
+        </div>
       </div>
     </div>
   </footer>

@@ -11,85 +11,157 @@
   <link rel="stylesheet" href="./src/style.css" />
 </head>
 
-<body>
+<body class="portfon-theme">
 
-  <!-- Creative Mints Header -->
-  <header class="cm-header">
-    <a href="index.html" class="cm-logo">
-      <span>Josh</span><span class="cm-logo-symbol">&reg;</span>
+  <!-- Portfon Modern Studio Header (Matches Home & Shrinks on Scroll) -->
+  <header class="pf-header">
+    <a href="index.html" class="pf-logo">
+      <span class="pf-logo-icon">J</span>
+      <span class="pf-logo-text">Josh<span class="cm-logo-symbol">&reg;</span></span>
     </a>
 
-    <nav class="cm-nav-center">
-      <a href="index.html" class="cm-nav-link">Home</a>
-      <a href="about.html" class="cm-nav-link active">About</a>
-      <a href="projects.html" class="cm-nav-link">Work</a>
-      <a href="contact.html" class="cm-nav-link">Contact</a>
+    <nav class="pf-nav">
+      <a href="index.html" class="pf-nav-link">Home</a>
+      <a href="about.html" class="pf-nav-link active">About</a>
+      <a href="projects.html" class="pf-nav-link">Work</a>
+      <a href="contact.html" class="pf-nav-link">Contact</a>
     </nav>
 
-    <div class="cm-nav-actions">
-      <a href="contact.html" class="cm-btn-nav">
-        <span>Get in touch</span>
-        <i class="fas fa-arrow-right cm-btn-icon-small"></i>
+    <div class="pf-nav-actions">
+      <span class="pf-nav-divider" aria-hidden="true"></span>
+      <a href="contact.html" class="pf-touch-combo">
+        <span class="pf-btn-touch">Get In Touch</span>
+        <span class="pf-btn-arrow"><i class="fas fa-arrow-right"></i></span>
       </a>
-      <button class="cm-mobile-toggle" aria-label="Toggle Navigation Menu">
+      <button class="pf-mobile-toggle" aria-label="Toggle Navigation Menu">
         <i class="fas fa-bars"></i>
       </button>
     </div>
   </header>
 
   <!-- Mobile Menu Overlay -->
-  <div class="cm-mobile-menu">
-    <a href="index.html" class="cm-mobile-link">Home</a>
-    <a href="about.html" class="cm-mobile-link active">About</a>
-    <a href="projects.html" class="cm-mobile-link">Work</a>
-    <a href="contact.html" class="cm-mobile-link">Contact</a>
+  <div class="pf-mobile-menu">
+    <a href="index.html" class="pf-mobile-link">Home</a>
+    <a href="about.html" class="pf-mobile-link active">About</a>
+    <a href="projects.html" class="pf-mobile-link">Work</a>
+    <a href="contact.html" class="pf-mobile-link">Contact</a>
   </div>
 
-  <!-- Main About Hero Section -->
-  <main class="cm-section cm-about-hero">
-    <div class="cm-container">
-      
-      <div class="cm-about-grid">
-        
-        <!-- Story & Philosophy Column -->
-        <div class="reveal">
-          <div class="cm-section-tag">
-            <i class="fas fa-fingerprint"></i> The Designer & Engineer
-          </div>
-          <h1 class="cm-section-title cm-about-title-spacing">
-            Bridging the gap between <span class="highlight">aesthetic beauty</span> & technical precision.
-          </h1>
-          <p class="cm-about-bio-text">
-            Hello, I'm <strong>Josh</strong>. I operate at the intersection of product design and full-stack software development. With over four years of experience building digital products, I focus on turning complex challenges into streamlined, enjoyable experiences.
-          </p>
-          <p class="cm-about-bio-text">
-            My philosophy is grounded in <strong>intentional craftsmanship</strong>: clean codebases, thoughtful typography, balanced whitespace, and purposeful micro-interactions that elevate brand value and convert users.
-          </p>
+  <!-- Main About Hero Bento Section -->
+  <main class="pf-about-section pf-about-page-hero">
+    <div class="pf-about-container">
 
-          <div class="cm-about-buttons-row">
-            <a href="contact.html" class="cm-btn-primary">
-              <span>Let's Collaborate</span>
+      <div class="pf-about-top">
+        <div class="reveal">
+          <span class="pf-about-eyebrow">
+            <i class="fas fa-asterisk"></i> About Me
+          </span>
+        </div>
+
+        <div class="pf-about-intro-col reveal">
+          <div class="pf-about-kicker">
+            <i class="fas fa-fingerprint"></i> The Designer &amp; Engineer
+          </div>
+          <h1 class="pf-about-headline">
+            Bridging the gap between <span class="pf-about-highlight">aesthetic beauty</span> &amp; technical precision.
+          </h1>
+          <div class="pf-about-copy">
+            <p>
+              Hello, I'm <strong>Josh</strong>. I operate at the intersection of product design and full-stack software development. With over four years of experience building digital products, I focus on turning complex challenges into streamlined, enjoyable experiences.
+            </p>
+            <p>
+              My philosophy is grounded in <strong>intentional craftsmanship</strong>: clean codebases, thoughtful typography, balanced whitespace, and purposeful micro-interactions that elevate brand value and convert users.
+            </p>
+          </div>
+
+          <div class="pf-about-actions">
+            <a href="contact.html" class="pf-about-cta">
+              <span class="pf-about-cta-label">Get In Touch</span>
+              <span class="pf-about-cta-arrow"><i class="fas fa-arrow-right"></i></span>
+            </a>
+            <a href="projects.html" class="pf-about-secondary-link">
+              <span>View Portfolio</span>
               <i class="fas fa-arrow-right"></i>
             </a>
-            <a href="projects.html" class="cm-btn-secondary">
-              <span>View Portfolio</span>
-            </a>
           </div>
         </div>
+      </div>
 
-        <!-- Visual Portrait Frame -->
-        <div class="cm-about-image-card reveal">
-          <img src="/profile.jpg" alt="Josh Portrait" class="cm-about-img" />
+      <div class="pf-about-bento">
+        <div class="pf-about-photo-card reveal">
+          <img src="/profile.jpg" alt="Josh — Full Stack Developer & UI/UX Designer" />
         </div>
 
+        <div class="pf-about-cards">
+          <div class="pf-bento-card pf-bento-stat reveal">
+            <div class="pf-bento-stat-labels">
+              <span>Years Crafting</span>
+              <span>Digital Products</span>
+            </div>
+            <span class="pf-bento-stat-num">4+</span>
+          </div>
+
+          <div class="pf-bento-card pf-bento-stat reveal">
+            <div class="pf-bento-stat-labels">
+              <span>Projects Shipped &amp;</span>
+              <span>Client Partnerships</span>
+            </div>
+            <span class="pf-bento-stat-num">10+</span>
+          </div>
+
+          <div class="pf-bento-card pf-bento-satisfaction reveal">
+            <div>
+              <div class="pf-bento-big-num">100%</div>
+              <div class="pf-bento-sub">Client Satisfaction Score</div>
+            </div>
+            <div class="pf-bento-sat-footer">
+              <span class="pf-rating-pill">
+                <i class="fas fa-star"></i> 4.9
+              </span>
+              <div class="pf-avatar-cluster" aria-hidden="true">
+                <span class="pf-avatar-dot pf-av-1">JK</span>
+                <span class="pf-avatar-dot pf-av-2">AM</span>
+                <span class="pf-avatar-dot pf-av-3">TO</span>
+                <span class="pf-avatar-dot pf-av-4">SL</span>
+                <span class="pf-avatar-dot pf-av-5">DN</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pf-bento-card pf-bento-craft reveal">
+            <h2 class="pf-bento-craft-title">
+              Intentional Craftsmanship,<br>Clean Execution
+            </h2>
+            <div class="pf-bento-pills-stage">
+              <span class="pf-bento-pill">UI/UX &amp; Product Design</span>
+              <span class="pf-bento-pill">Full-Stack Web Dev</span>
+              <span class="pf-bento-pill">Clean Codebases</span>
+              <span class="pf-bento-pill pf-bento-pill-tilted">Design Systems</span>
+            </div>
+          </div>
+        </div>
       </div>
 
     </div>
   </main>
 
-  <!-- Creative Methodology / Process Section (Creative Mints Style) -->
-  <section class="cm-section cm-section-process-bg">
-    <div class="cm-container">
+  <!-- Creative Methodology / Process Section (Motion Video Backdrop) -->
+  <section class="cm-section cm-section-process-bg pf-process-motion">
+    <div class="pf-process-bg-media" aria-hidden="true">
+      <video
+        class="pf-process-video"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+      >
+        <source src="/connecting%20Dots.mp4" type="video/mp4" />
+      </video>
+      <div class="pf-process-scrim"></div>
+    </div>
+
+    <div class="cm-container pf-process-content">
       
       <div class="cm-section-header reveal">
         <div class="cm-section-tag">
@@ -99,39 +171,139 @@
         <p class="cm-section-desc">A structured yet adaptive engineering and design process designed to deliver exceptional results reliably.</p>
       </div>
 
-      <div class="cm-process-grid">
+      <div class="pf-stack-list">
 
-        <div class="cm-process-card reveal">
-          <div class="cm-process-step">01</div>
-          <h3 class="cm-process-title">Discover & Architect</h3>
-          <p class="cm-process-desc">
-            Deep dive into project requirements, user behavior, architecture blueprints, data models, and business objectives.
-          </p>
-        </div>
+        <!-- Phase 01 -->
+        <article class="pf-stack-card">
+          <div class="pf-stack-grid">
+            <div class="pf-stack-left">
+              <div class="pf-stack-head">
+                <span class="pf-stack-num">01</span>
+                <span class="pf-stack-kicker">/ DISCOVERY &amp; STRATEGY</span>
+              </div>
+              <h3 class="pf-stack-title">Discover &amp; Architect</h3>
+              <p class="pf-stack-desc">
+                Deep dive into project requirements, user behavior, architecture blueprints, data models, and business objectives to establish a clear foundation before a single line of code is written.
+              </p>
+              <ul class="pf-stack-checks">
+                <li><i class="far fa-check-circle"></i><span>Product discovery, user flows &amp; technical specs</span></li>
+                <li><i class="far fa-check-circle"></i><span>Scalable data modeling &amp; system blueprints</span></li>
+                <li><i class="far fa-check-circle"></i><span>Clear milestones aligned with business KPIs</span></li>
+              </ul>
+              <a href="contact.html" class="pf-stack-link">
+                <span>Start with discovery &amp; architecture</span>
+                <i class="fas fa-arrow-right"></i>
+              </a>
+            </div>
 
-        <div class="cm-process-card reveal">
-          <div class="cm-process-step">02</div>
-          <h3 class="cm-process-title">Design & Prototype</h3>
-          <p class="cm-process-desc">
-            Wireframing, interactive Figma prototypes, design system tokens, responsive grids, and micro-interaction exploration.
-          </p>
-        </div>
+            <div class="pf-stack-visual">
+              <img src="/bg_about_motion.png" alt="Discover and Architect Blueprint" />
+              <div class="pf-stack-status-bar">
+                <span class="pf-stack-status-label">DISCOVERY &amp; STRATEGY</span>
+                <span class="pf-stack-status-pill">PHASE 01</span>
+              </div>
+            </div>
+          </div>
+        </article>
 
-        <div class="cm-process-card reveal">
-          <div class="cm-process-step">03</div>
-          <h3 class="cm-process-title">Modern Full-Stack Build</h3>
-          <p class="cm-process-desc">
-            Writing scalable, maintainable code using modern TypeScript, React, Next.js, Node.js, Supabase, and Tailwind CSS.
-          </p>
-        </div>
+        <!-- Phase 02 -->
+        <article class="pf-stack-card">
+          <div class="pf-stack-grid">
+            <div class="pf-stack-left">
+              <div class="pf-stack-head">
+                <span class="pf-stack-num">02</span>
+                <span class="pf-stack-kicker">/ UI/UX &amp; PROTOTYPING</span>
+              </div>
+              <h3 class="pf-stack-title">Design &amp; Prototype</h3>
+              <p class="pf-stack-desc">
+                Wireframing, interactive Figma prototypes, design system tokens, responsive grids, and micro-interaction exploration crafted for high visual clarity and effortless conversion.
+              </p>
+              <ul class="pf-stack-checks">
+                <li><i class="far fa-check-circle"></i><span>Interactive Figma wireframes &amp; clickable flows</span></li>
+                <li><i class="far fa-check-circle"></i><span>Unified design tokens, typography &amp; grids</span></li>
+                <li><i class="far fa-check-circle"></i><span>Purposeful motion &amp; micro-interaction design</span></li>
+              </ul>
+              <a href="contact.html" class="pf-stack-link">
+                <span>Explore UI/UX &amp; prototyping workflow</span>
+                <i class="fas fa-arrow-right"></i>
+              </a>
+            </div>
 
-        <div class="cm-process-card reveal">
-          <div class="cm-process-step">04</div>
-          <h3 class="cm-process-title">Optimize & Deploy</h3>
-          <p class="cm-process-desc">
-            Lighthouse performance auditing, SEO optimization, cross-browser testing, automated CI/CD deployment, and ongoing refinement.
-          </p>
-        </div>
+            <div class="pf-stack-visual">
+              <img src="/airway_management.png" alt="Design System and Prototype" />
+              <div class="pf-stack-status-bar">
+                <span class="pf-stack-status-label">UI/UX &amp; PROTOTYPING</span>
+                <span class="pf-stack-status-pill">PHASE 02</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Phase 03 -->
+        <article class="pf-stack-card">
+          <div class="pf-stack-grid">
+            <div class="pf-stack-left">
+              <div class="pf-stack-head">
+                <span class="pf-stack-num">03</span>
+                <span class="pf-stack-kicker">/ FULL-STACK ENGINEERING</span>
+              </div>
+              <h3 class="pf-stack-title">Modern Full-Stack Build</h3>
+              <p class="pf-stack-desc">
+                Writing scalable, maintainable, production-ready code using modern TypeScript, React, Next.js, Node.js, Supabase, and Tailwind CSS with clean API integrations.
+              </p>
+              <ul class="pf-stack-checks">
+                <li><i class="far fa-check-circle"></i><span>Type-safe React, Next.js &amp; Tailwind frontend</span></li>
+                <li><i class="far fa-check-circle"></i><span>Robust Node.js, PostgreSQL &amp; Supabase APIs</span></li>
+                <li><i class="far fa-check-circle"></i><span>Clean, modular architecture built to scale</span></li>
+              </ul>
+              <a href="contact.html" class="pf-stack-link">
+                <span>Build your product with modern stack</span>
+                <i class="fas fa-arrow-right"></i>
+              </a>
+            </div>
+
+            <div class="pf-stack-visual">
+              <img src="/bg_home_motion.png" alt="Full-Stack Engineering Code" />
+              <div class="pf-stack-status-bar">
+                <span class="pf-stack-status-label">FULL-STACK ENGINEERING</span>
+                <span class="pf-stack-status-pill">PHASE 03</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Phase 04 -->
+        <article class="pf-stack-card">
+          <div class="pf-stack-grid">
+            <div class="pf-stack-left">
+              <div class="pf-stack-head">
+                <span class="pf-stack-num">04</span>
+                <span class="pf-stack-kicker">/ PERFORMANCE &amp; LAUNCH</span>
+              </div>
+              <h3 class="pf-stack-title">Optimize &amp; Deploy</h3>
+              <p class="pf-stack-desc">
+                Lighthouse performance auditing, SEO optimization, cross-browser testing, automated CI/CD deployment, and continuous post-launch refinement for lasting impact.
+              </p>
+              <ul class="pf-stack-checks">
+                <li><i class="far fa-check-circle"></i><span>99+ Core Web Vitals &amp; asset optimization</span></li>
+                <li><i class="far fa-check-circle"></i><span>Cross-device QA &amp; technical SEO tuning</span></li>
+                <li><i class="far fa-check-circle"></i><span>Zero-downtime Vercel &amp; CI/CD deployment</span></li>
+              </ul>
+              <a href="contact.html" class="pf-stack-link">
+                <span>Launch with performance guarantee</span>
+                <i class="fas fa-arrow-right"></i>
+              </a>
+            </div>
+
+            <div class="pf-stack-visual">
+              <img src="/bg_projects_motion.png" alt="Performance Optimization and Launch" />
+              <div class="pf-stack-status-bar">
+                <span class="pf-stack-status-label">PERFORMANCE &amp; LAUNCH</span>
+                <span class="pf-stack-status-pill">ACTIVE</span>
+              </div>
+            </div>
+          </div>
+        </article>
 
       </div>
 
@@ -210,71 +382,61 @@
     </div>
   </section>
 
-  <!-- CTA Banner -->
-  <section class="cm-cta-section">
-    <div class="cm-container">
-      <div class="cm-cta-box reveal">
-        <h2 class="cm-cta-title">Looking for a developer who understands design?</h2>
-        <p class="cm-cta-desc">Let's discuss how we can bring your next idea to reality with premium quality and swift delivery.</p>
-        <div class="cm-cta-actions">
-          <a href="contact.html" class="cm-btn-primary">
-            <span>Get In Touch</span>
-            <i class="fas fa-arrow-right"></i>
-          </a>
-          <a href="projects.html" class="cm-btn-secondary">
-            <span>Browse Case Studies</span>
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="cm-footer">
-    <div class="cm-container">
-      <div class="cm-footer-grid">
-        <div class="cm-footer-brand">
-          <a href="index.html" class="cm-logo">
-            <span>Josh</span><span class="cm-logo-symbol">&reg;</span>
-          </a>
-          <p class="cm-footer-brand-desc">
-            Designing and developing digital experiences that fuse engineering excellence with sophisticated visual design.
-          </p>
-        </div>
-
-        <div>
-          <h4 class="cm-footer-col-title">Navigation</h4>
-          <div class="cm-footer-links">
-            <a href="index.html" class="cm-footer-link">Home</a>
-            <a href="about.html" class="cm-footer-link">About & Philosophy</a>
-            <a href="projects.html" class="cm-footer-link">Selected Work</a>
-            <a href="contact.html" class="cm-footer-link">Get In Touch</a>
-          </div>
-        </div>
-
-        <div>
-          <h4 class="cm-footer-col-title">Social Channels</h4>
-          <div class="cm-footer-links">
-            <a href="https://www.linkedin.com/in/kuti-joshua-53532836b" target="_blank" rel="noopener" class="cm-footer-link">LinkedIn</a>
-            <a href="https://x.com/Josh34981" target="_blank" rel="noopener" class="cm-footer-link">Twitter / X</a>
-            <a href="https://github.com/kutijoshua76-ai" target="_blank" rel="noopener" class="cm-footer-link">GitHub</a>
-            <a href="https://wa.me/message/GCAQ5Q5MFRXKP1" target="_blank" rel="noopener" class="cm-footer-link">WhatsApp</a>
-          </div>
-        </div>
-
-        <div>
-          <h4 class="cm-footer-col-title">Direct Inquiries</h4>
-          <div class="cm-footer-links">
-            <a href="mailto:kutijoshua76@gmail.com" class="cm-footer-link">kutijoshua76@gmail.com</a>
-            <span class="cm-footer-link cm-text-faint-custom">All locations, Currently in Nigeria</span>
-            <span class="cm-footer-link cm-text-online-custom">&bull; Open for Contracts</span>
-          </div>
-        </div>
+  <!-- Sapphire Contact CTA & Footer -->
+  <footer class="pf-sapphire-footer">
+    <div class="pf-sapphire-container">
+      <div class="pf-sapphire-top reveal">
+        <h2 class="pf-sapphire-title">Ready To Start<br>Something Great?</h2>
+        <a href="contact.html" class="pf-sapphire-cta">
+          <span class="pf-sapphire-cta-label">Book a Call</span>
+          <span class="pf-sapphire-cta-arrow"><i class="fas fa-arrow-right"></i></span>
+        </a>
       </div>
 
-      <div class="cm-footer-bottom">
-        <p class="cm-footer-copy">&copy; 2025 Josh&reg;. Crafted with intention and code.</p>
-        <p class="cm-footer-copy">Built with passion @ JOSH</p>
+      <div class="pf-footer-nav-grid reveal">
+        <a href="index.html" class="pf-footer-nav-card">
+          <i class="fas fa-house"></i>
+          <span>Home</span>
+        </a>
+        <a href="about.html" class="pf-footer-nav-card is-active">
+          <i class="fas fa-user"></i>
+          <span>About</span>
+        </a>
+        <a href="projects.html" class="pf-footer-nav-card">
+          <i class="fas fa-folder-open"></i>
+          <span>Portfolio</span>
+        </a>
+        <a href="contact.html" class="pf-footer-nav-card">
+          <i class="fas fa-paper-plane"></i>
+          <span>Contact</span>
+        </a>
+      </div>
+
+      <div class="pf-sapphire-divider"></div>
+
+      <div class="pf-sapphire-bottom">
+        <p class="pf-sapphire-credit">Designed &amp; Developed By Josh</p>
+
+        <div class="pf-sapphire-socials">
+          <a href="https://www.linkedin.com/in/kuti-joshua-53532836b" target="_blank" rel="noopener" class="pf-sapphire-social-btn" aria-label="LinkedIn">
+            <i class="fab fa-linkedin-in"></i>
+          </a>
+          <a href="https://x.com/Josh34981" target="_blank" rel="noopener" class="pf-sapphire-social-btn" aria-label="Twitter X">
+            <i class="fab fa-x-twitter"></i>
+          </a>
+          <a href="https://github.com/kutijoshua76-ai" target="_blank" rel="noopener" class="pf-sapphire-social-btn" aria-label="GitHub">
+            <i class="fab fa-github"></i>
+          </a>
+          <a href="https://wa.me/message/GCAQ5Q5MFRXKP1" target="_blank" rel="noopener" class="pf-sapphire-social-btn" aria-label="WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+          </a>
+        </div>
+
+        <div class="pf-sapphire-meta">
+          <a href="mailto:kutijoshua76@gmail.com">kutijoshua76@gmail.com</a>
+          <span>Nigeria</span>
+          <span>Open for Contracts</span>
+        </div>
       </div>
     </div>
   </footer>

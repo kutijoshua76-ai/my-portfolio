@@ -5,7 +5,7 @@ const handleActiveLink = () => {
   const currentPath = window.location.pathname;
   const currentPage = currentPath.split('/').pop() || 'index.html';
 
-  const navLinks = document.querySelectorAll('.cm-nav-link, .cm-mobile-link');
+  const navLinks = document.querySelectorAll('.cm-nav-link, .cm-mobile-link, .pf-nav-link, .pf-mobile-link');
   navLinks.forEach(link => {
     const href = link.getAttribute('href');
     link.classList.remove('active');
@@ -15,11 +15,12 @@ const handleActiveLink = () => {
   });
 };
 
-// Navbar Background on Scroll
-const header = document.querySelector('.cm-header');
+// Navbar Background & Shrink on Scroll
+const header = document.querySelector('.cm-header, .pf-header');
 const handleHeaderScroll = () => {
   if (!header) return;
-  if (window.scrollY > 40) {
+  const scrollPos = window.scrollY || document.documentElement.scrollTop || 0;
+  if (scrollPos > 30) {
     header.classList.add('scrolled');
   } else {
     header.classList.remove('scrolled');
@@ -48,9 +49,9 @@ const setupScrollReveal = () => {
 
 // Mobile Menu Handler
 const setupMobileMenu = () => {
-  const toggleBtn = document.querySelector('.cm-mobile-toggle');
-  const mobileMenu = document.querySelector('.cm-mobile-menu');
-  const links = document.querySelectorAll('.cm-mobile-link');
+  const toggleBtn = document.querySelector('.cm-mobile-toggle, .pf-mobile-toggle');
+  const mobileMenu = document.querySelector('.cm-mobile-menu, .pf-mobile-menu');
+  const links = document.querySelectorAll('.cm-mobile-link, .pf-mobile-link');
 
   if (toggleBtn && mobileMenu) {
     toggleBtn.addEventListener('click', () => {
@@ -70,8 +71,8 @@ const setupMobileMenu = () => {
 
 // Category Filter on Projects Page
 const setupProjectFilters = () => {
-  const filterBtns = document.querySelectorAll('.cm-filter-btn');
-  const projectCards = document.querySelectorAll('.cm-project-card');
+  const filterBtns = document.querySelectorAll('.cm-filter-btn, .pf-filter-btn');
+  const projectCards = document.querySelectorAll('.cm-project-card, .pf-work-card');
 
   if (!filterBtns.length || !projectCards.length) return;
 
@@ -126,74 +127,280 @@ const setupCopyEmail = () => {
   }
 };
 
-// Contact Form Handler with Direct Email Notification
+// Optional Web3Forms Access Key (recommended zero-activation alternative: https://web3forms.com)
+const WEB3FORMS_ACCESS_KEY = (import.meta.env?.VITE_WEB3FORMS_ACCESS_KEY || '').trim();
+
+// Contact Form Handler with Verified Direct Email Delivery to kutijoshua76@gmail.com
 const setupContactForm = () => {
   const form = document.getElementById('cmContactForm');
-  if (!form) return;
+  if (!form || form.dataset.bound === 'true') return;
+  form.dataset.bound = 'true';
+
+  const statusEl = document.getElementById('cmFormStatus');
+  const setStatus = (type, htmlMessage) => {
+    if (!statusEl) return;
+    statusEl.className = `pf-form-status is-${type}`;
+    statusEl.innerHTML = htmlMessage;
+    statusEl.hidden = false;
+  };
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+
     const submitBtn = form.querySelector('.cm-btn-submit');
+    if (!submitBtn || submitBtn.disabled) return;
     const originalContent = submitBtn.innerHTML;
 
-    const name = document.getElementById('clientName')?.value.trim() || '';
-    const email = document.getElementById('clientEmail')?.value.trim() || '';
-    const projectType = form.querySelector('input[name="projectType"]:checked')?.value || 'General Inquiry';
-    const message = document.getElementById('clientMessage')?.value.trim() || '';
+    const nameInput = document.getElementById('clientName');
+    const emailInput = document.getElementById('clientEmail');
+    const messageInput = document.getElementById('clientMessage');
 
+    const name = nameInput?.value.trim() || '';
+    const email = emailInput?.value.trim() || '';
+    const projectType = form.querySelector('input[name="projectType"]:checked')?.value || 'General Inquiry';
+    const message = messageInput?.value.trim() || '';
+
+    if (!name) {
+      setStatus('warning', '<i class="fas fa-circle-exclamation"></i><span>Please enter your name or organization before sending.</span>');
+      nameInput?.focus();
+      return;
+    }
+
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setStatus('warning', '<i class="fas fa-circle-exclamation"></i><span>Please enter your valid email address so Josh can reply back to you.</span>');
+      emailInput?.focus();
+      return;
+    }
+
+    if (!message) {
+      setStatus('warning', '<i class="fas fa-circle-exclamation"></i><span>Please enter your project details or message before sending.</span>');
+      messageInput?.focus();
+      return;
+    }
+
+    const emailSubject = `Project Inquiry: ${projectType} - ${name}`;
+    const formattedBody = [
+      `Sender Name: ${name}`,
+      `Sender Email (Reply-To): ${email}`,
+      `Project Focus: ${projectType}`,
+      '',
+      'Message:',
+      message
+    ].join('\n');
+
+    const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent('kutijoshua76@gmail.com')}&su=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(formattedBody)}`;
+    const mailtoUrl = `mailto:kutijoshua76@gmail.com?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(formattedBody)}`;
+
+    if (statusEl) statusEl.hidden = true;
     submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending message...';
     submitBtn.disabled = true;
 
-    try {
-      const response = await fetch('https://formsubmit.co/ajax/kutijoshua76@gmail.com', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
-        body: JSON.stringify({
-          _subject: `New Project Inquiry from ${name} (${projectType})`,
-          _replyto: email,
-          name: name,
-          email: email,
-          projectFocus: projectType,
-          message: message,
-          _template: 'table'
-        })
-      });
-
-      if (response.ok) {
-        submitBtn.innerHTML = '<i class="fas fa-check-circle"></i> Notification Sent to Josh!';
-        submitBtn.style.background = '#10b981';
-        form.reset();
-
-        setTimeout(() => {
-          submitBtn.innerHTML = originalContent;
-          submitBtn.style.background = '';
-          submitBtn.disabled = false;
-        }, 5000);
-      } else {
-        throw new Error('Form submission returned non-OK status');
-      }
-    } catch (err) {
-      console.warn('Direct notification API submission fallback:', err);
-      const mailtoUrl = `mailto:kutijoshua76@gmail.com?subject=${encodeURIComponent('Project Inquiry: ' + projectType + ' - ' + name)}&body=${encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\nProject: ' + projectType + '\n\nMessage:\n' + message)}`;
-      window.location.href = mailtoUrl;
-
-      submitBtn.innerHTML = '<i class="fas fa-check-circle"></i> Opening Email Client...';
-      submitBtn.style.background = '#10b981';
-
+    const resetButtonLater = (delay = 5000) => {
       setTimeout(() => {
         submitBtn.innerHTML = originalContent;
         submitBtn.style.background = '';
         submitBtn.disabled = false;
-      }, 5000);
+      }, delay);
+    };
+
+    const showFallbackOptions = (reasonText) => {
+      submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Try Alternative Send';
+      submitBtn.style.background = '#2b54eb';
+      setStatus(
+        'warning',
+        `<i class="fas fa-triangle-exclamation"></i>
+         <div class="pf-form-status-body">
+           <span>${reasonText}</span>
+           <div class="pf-form-fallback-actions">
+             <a href="${gmailComposeUrl}" target="_blank" rel="noopener" class="pf-fallback-btn is-primary">
+               <i class="fas fa-envelope"></i> Send via Gmail
+             </a>
+             <button type="button" id="pfCopyInquiryBtn" class="pf-fallback-btn">
+               <i class="fas fa-copy"></i> Copy Inquiry
+             </button>
+             <a href="${mailtoUrl}" class="pf-fallback-btn">
+               <i class="fas fa-up-right-from-square"></i> Mail App
+             </a>
+           </div>
+         </div>`
+      );
+
+      const copyBtn = document.getElementById('pfCopyInquiryBtn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(`To: kutijoshua76@gmail.com\nSubject: ${emailSubject}\n\n${formattedBody}`);
+            copyBtn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+          } catch {
+            copyBtn.innerHTML = '<i class="fas fa-times"></i> Copy failed';
+          }
+        });
+      }
+      resetButtonLater(4500);
+    };
+
+    if (window.location.protocol === 'file:') {
+      showFallbackOptions('Direct web submission requires running on a server (<code>npm run dev</code> or live site). Send directly using one of the options below:');
+      return;
+    }
+
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 12000);
+
+    try {
+      // Primary Option 1: Web3Forms (if configured with VITE_WEB3FORMS_ACCESS_KEY)
+      if (WEB3FORMS_ACCESS_KEY) {
+        const w3Res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          signal: controller.signal,
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_ACCESS_KEY,
+            subject: `New Project Inquiry from ${name} (${projectType})`,
+            from_name: name,
+            email,
+            replyto: email,
+            project_focus: projectType,
+            message: formattedBody
+          })
+        });
+
+        clearTimeout(timeoutId);
+        const w3Data = await w3Res.json().catch(() => ({}));
+        if (w3Res.ok && w3Data.success) {
+          submitBtn.innerHTML = '<i class="fas fa-check-circle"></i> Message Sent to Josh!';
+          submitBtn.style.background = '#10b981';
+          setStatus(
+            'success',
+            `<i class="fas fa-check-circle"></i><span>Delivered directly to <strong>kutijoshua76@gmail.com</strong> with your reply email (<strong>${email}</strong>). I'll respond within 24 hours.</span>`
+          );
+          form.reset();
+          resetButtonLater(5000);
+          return;
+        }
+        throw new Error(w3Data.message || `Web3Forms error (${w3Res.status})`);
+      }
+
+      // Primary Option 2: FormSubmit AJAX via FormData (avoids strict JSON CORS preflight issues)
+      const formData = new FormData();
+      formData.append('name', name);
+      formData.append('email', email);
+      formData.append('_replyto', email);
+      formData.append('projectFocus', projectType);
+      formData.append('message', formattedBody);
+      formData.append('_subject', `New Project Inquiry from ${name} (${projectType})`);
+      formData.append('_template', 'table');
+      formData.append('_captcha', 'false');
+
+      const response = await fetch('https://formsubmit.co/ajax/kutijoshua76@gmail.com', {
+        method: 'POST',
+        signal: controller.signal,
+        headers: {
+          'Accept': 'application/json'
+        },
+        body: formData
+      });
+
+      clearTimeout(timeoutId);
+      const data = await response.json().catch(() => ({}));
+      const isDelivered = response.ok && (data.success === true || data.success === 'true');
+      const apiMessage = typeof data.message === 'string' ? data.message : '';
+
+      if (isDelivered) {
+        submitBtn.innerHTML = '<i class="fas fa-check-circle"></i> Message Sent to Josh!';
+        submitBtn.style.background = '#10b981';
+        setStatus(
+          'success',
+          `<i class="fas fa-check-circle"></i><span>Delivered directly to <strong>kutijoshua76@gmail.com</strong> with your reply email (<strong>${email}</strong>). Thank you — I'll respond within 24 hours.</span>`
+        );
+        form.reset();
+        resetButtonLater(5000);
+        return;
+      }
+
+      if (apiMessage.toLowerCase().includes('activat')) {
+        showFallbackOptions('<strong>One-time FormSubmit activation required:</strong> Open <strong>kutijoshua76@gmail.com</strong> (Inbox &amp; Spam), click <em>Activate Form</em>, and resend — or send instantly via Gmail below:');
+        return;
+      }
+
+      throw new Error(apiMessage || `Relay returned HTTP ${response.status}`);
+    } catch (err) {
+      clearTimeout(timeoutId);
+      console.warn('Direct API submission error:', err);
+      const reason = err?.name === 'AbortError'
+        ? 'The email relay timed out.'
+        : 'Could not reach the instant email relay from this browser/network (ad blockers or local origin restrictions can block FormSubmit).';
+      showFallbackOptions(`${reason} Send directly to <strong>kutijoshua76@gmail.com</strong> with one click:`);
     }
   });
 };
 
-// Initialize All Listeners
-document.addEventListener('DOMContentLoaded', () => {
+// Ensure background motion videos stay strictly silent
+const setupSilentBackgroundVideos = () => {
+  const videos = document.querySelectorAll('.pf-process-video');
+  if (!videos.length) return;
+
+  videos.forEach(video => {
+    video.muted = true;
+    video.defaultMuted = true;
+    video.volume = 0;
+    const playPromise = video.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {});
+    }
+  });
+};
+
+// Smooth dynamic scale & depth for sticky stacking workflow cards
+const setupStackingCards = () => {
+  const cards = Array.from(document.querySelectorAll('.pf-stack-card'));
+  if (!cards.length) return;
+
+  let ticking = false;
+  const updateCards = () => {
+    ticking = false;
+    cards.forEach((card, index) => {
+      const nextCard = cards[index + 1];
+      if (!nextCard) {
+        card.style.transform = 'scale(1)';
+        card.style.filter = 'brightness(1)';
+        return;
+      }
+
+      const cardRect = card.getBoundingClientRect();
+      const nextRect = nextCard.getBoundingClientRect();
+      const overlapDistance = cardRect.bottom - nextRect.top;
+
+      if (overlapDistance > 0 && cardRect.height > 0) {
+        const progress = Math.min(1, Math.max(0, overlapDistance / (cardRect.height * 0.85)));
+        const scale = 1 - progress * 0.045;
+        const brightness = 1 - progress * 0.25;
+        card.style.transform = `scale(${scale.toFixed(4)})`;
+        card.style.filter = `brightness(${brightness.toFixed(3)})`;
+      } else {
+        card.style.transform = 'scale(1)';
+        card.style.filter = 'brightness(1)';
+      }
+    });
+  };
+
+  const onScroll = () => {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(updateCards);
+    }
+  };
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  updateCards();
+};
+
+// Initialize All Listeners safely regardless of script load timing
+const initApp = () => {
   handleActiveLink();
   handleHeaderScroll();
   setupScrollReveal();
@@ -201,6 +408,14 @@ document.addEventListener('DOMContentLoaded', () => {
   setupProjectFilters();
   setupCopyEmail();
   setupContactForm();
-});
+  setupSilentBackgroundVideos();
+  setupStackingCards();
+};
 
-window.addEventListener('scroll', handleHeaderScroll);
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initApp);
+} else {
+  initApp();
+}
+
+window.addEventListener('scroll', handleHeaderScroll, { passive: true });

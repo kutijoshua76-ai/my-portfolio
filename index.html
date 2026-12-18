@@ -11,357 +11,335 @@
   <link rel="stylesheet" href="./src/style.css" />
 </head>
 
-<body>
+<body class="portfon-theme">
 
-  <!-- Creative Mints Frosted Glass Header -->
-  <header class="cm-header">
-    <a href="index.html" class="cm-logo">
-      <span>Josh</span><span class="cm-logo-symbol">&reg;</span>
+  <!-- Portfon Modern Studio Header -->
+  <header class="pf-header">
+    <a href="index.html" class="pf-logo">
+      <span class="pf-logo-icon">J</span>
+      <span class="pf-logo-text">Josh<span class="cm-logo-symbol">&reg;</span></span>
     </a>
 
-    <nav class="cm-nav-center">
-      <a href="index.html" class="cm-nav-link active">Home</a>
-      <a href="about.html" class="cm-nav-link">About</a>
-      <a href="projects.html" class="cm-nav-link">Work</a>
-      <a href="contact.html" class="cm-nav-link">Contact</a>
+    <nav class="pf-nav">
+      <a href="index.html" class="pf-nav-link active">Home</a>
+      <a href="about.html" class="pf-nav-link">About</a>
+      <a href="projects.html" class="pf-nav-link">Work</a>
+      <a href="contact.html" class="pf-nav-link">Contact</a>
     </nav>
 
-    <div class="cm-nav-actions">
-      <a href="contact.html" class="cm-btn-nav">
-        <span>Get in touch</span>
-        <i class="fas fa-arrow-right cm-btn-icon-small"></i>
+    <div class="pf-nav-actions">
+      <span class="pf-nav-divider" aria-hidden="true"></span>
+      <a href="contact.html" class="pf-touch-combo">
+        <span class="pf-btn-touch">Get In Touch</span>
+        <span class="pf-btn-arrow"><i class="fas fa-arrow-right"></i></span>
       </a>
-      <button class="cm-mobile-toggle" aria-label="Toggle Navigation Menu">
+      <button class="pf-mobile-toggle" aria-label="Toggle Navigation Menu">
         <i class="fas fa-bars"></i>
       </button>
     </div>
   </header>
 
   <!-- Mobile Menu Overlay -->
-  <div class="cm-mobile-menu">
-    <a href="index.html" class="cm-mobile-link active">Home</a>
-    <a href="about.html" class="cm-mobile-link">About</a>
-    <a href="projects.html" class="cm-mobile-link">Work</a>
-    <a href="contact.html" class="cm-mobile-link">Contact</a>
+  <div class="pf-mobile-menu">
+    <a href="index.html" class="pf-mobile-link active">Home</a>
+    <a href="about.html" class="pf-mobile-link">About</a>
+    <a href="projects.html" class="pf-mobile-link">Work</a>
+    <a href="contact.html" class="pf-mobile-link">Contact</a>
   </div>
 
-  <!-- Hero Section -->
-  <main class="cm-hero">
-    <div class="cm-hero-grid">
+  <!-- Portfon Studio Hero Section -->
+  <main class="pf-hero">
+    <!-- Giant Backdrop Title -->
+    <div class="pf-backdrop-text">DEVELOPER</div>
+
+    <!-- Main Hero Interactive Stage -->
+    <div class="pf-hero-content">
       
-      <!-- Left Disciplines Column -->
-      <div class="cm-hero-left reveal">
-        <div class="cm-discipline-item">
-          <span class="cm-discipline-num">01 / DISCIPLINE</span>
-          <h2 class="cm-discipline-title">Full Stack Web</h2>
-          <p class="cm-discipline-desc">Building scalable, responsive, and robust web applications with React, Next.js & Node.</p>
-        </div>
+      <!-- Left Column: Intro Greeting & Main Headline -->
+      <div class="pf-hero-left reveal">
+        <span class="pf-greeting">Hey, I'm Josh.</span>
+        <h1 class="pf-hero-headline">
+          Full Stack Web &amp;<br>UI/UX Designer
+        </h1>
+      </div>
 
-        <div class="cm-discipline-item">
-          <span class="cm-discipline-num">02 / DISCIPLINE</span>
-          <h2 class="cm-discipline-title">UI/UX Design</h2>
-          <p class="cm-discipline-desc">Crafting pixel-perfect, conversion-driven interfaces and frictionless user journeys.</p>
-        </div>
+      <!-- Center Stage: Vivid Blue Arch, Josh's Portrait & Floating Pills -->
+      <div class="pf-hero-center reveal">
+        <div class="pf-stage-box">
+          
+          <!-- Floating Pill Badge (Left) -->
+          <div class="pf-pill pf-pill-left">
+            <span>Web Development</span>
+          </div>
 
-        <div class="cm-discipline-item">
-          <span class="cm-discipline-num">03 / DISCIPLINE</span>
-          <h2 class="cm-discipline-title">Interaction & Speed</h2>
-          <p class="cm-discipline-desc">Fluid micro-interactions, subtle motion design, and high-performance frontend engineering.</p>
+          <!-- Central Arched Frame with Josh's Portrait -->
+          <div class="pf-arch-container">
+            <div class="pf-arch-bg"></div>
+            <img src="/profile.jpg" alt="Josh - Creative Developer & UI/UX Designer" class="pf-portrait-img" />
+            <div class="pf-arch-fade"></div>
+          </div>
+
+          <!-- Floating Pill Badge (Right) -->
+          <div class="pf-pill pf-pill-right">
+            <span>UI/UX Design</span>
+          </div>
+
         </div>
       </div>
 
-      <!-- Center Featured Portrait & Signature -->
-      <div class="cm-hero-center reveal">
-        <div class="cm-portrait-frame">
-          <img src="/profile.jpg" alt="Josh - Creative Developer" class="cm-portrait-img" />
-          <div class="cm-portrait-overlay"></div>
+      <!-- Right Column: Floating Stats Cards -->
+      <div class="pf-hero-right reveal">
+        
+        <!-- Primary Stat Card -->
+        <div class="pf-stat-card pf-stat-card-top">
+          <div class="pf-stat-labels">
+            <span>Years Crafting</span>
+            <span>Digital Products</span>
+          </div>
+          <span class="pf-stat-value">4+</span>
         </div>
-        <h1 class="cm-hero-signature">Josh<span class="reg">&reg;</span></h1>
+
+        <!-- Secondary Stat Card (Layered) -->
+        <div class="pf-stat-card pf-stat-card-bottom">
+          <div class="pf-stat-labels">
+            <span>Projects Shipped</span>
+          </div>
+          <span class="pf-stat-value">10+</span>
+        </div>
+
       </div>
 
-      <!-- Right Metadata & Bio Column -->
-      <div class="cm-hero-right reveal">
-        <div class="cm-info-badge">
-          <span class="cm-info-label">Current Era</span>
-          <span class="cm-info-val">@2025 / 2026</span>
-        </div>
-
-        <div class="cm-info-badge">
-          <span class="cm-info-label">Location</span>
-          <span class="cm-info-val">All locations &bull; Nigeria</span>
-        </div>
-
-        <p class="cm-hero-bio">
-          I'm Josh, a multidisciplinary creative developer helping startups and brands create elegant, impactful digital experiences that leave a lasting impression.
-        </p>
-
-        <div class="cm-social-pills">
-          <a href="https://www.linkedin.com/in/kuti-joshua-53532836b" target="_blank" rel="noopener" class="cm-social-pill" aria-label="LinkedIn">
-            <i class="fab fa-linkedin-in"></i>
-          </a>
-          <a href="https://x.com/Josh34981" target="_blank" rel="noopener" class="cm-social-pill" aria-label="Twitter X">
-            <i class="fab fa-x-twitter"></i>
-          </a>
-          <a href="https://github.com/kutijoshua76-ai" target="_blank" rel="noopener" class="cm-social-pill" aria-label="GitHub">
-            <i class="fab fa-github"></i>
-          </a>
-          <a href="https://wa.me/message/GCAQ5Q5MFRXKP1" target="_blank" rel="noopener" class="cm-social-pill" aria-label="WhatsApp">
-            <i class="fab fa-whatsapp"></i>
-          </a>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- Infinite Marquee Ribbon -->
-    <div class="cm-marquee-wrap">
-      <div class="cm-marquee-track">
-        <div class="cm-marquee-item"><span class="cm-marquee-dot"></span> UI/UX Design & Architecture</div>
-        <div class="cm-marquee-item"><span class="cm-marquee-dot"></span> Full-Stack Web Development</div>
-        <div class="cm-marquee-item"><span class="cm-marquee-dot"></span> High Performance Applications</div>
-        <div class="cm-marquee-item"><span class="cm-marquee-dot"></span> Modern React & Next.js</div>
-        <div class="cm-marquee-item"><span class="cm-marquee-dot"></span> Conversion Focused Aesthetics</div>
-        <div class="cm-marquee-item"><span class="cm-marquee-dot"></span> Available for Global Projects</div>
-        <!-- Duplication for infinite loop -->
-        <div class="cm-marquee-item"><span class="cm-marquee-dot"></span> UI/UX Design & Architecture</div>
-        <div class="cm-marquee-item"><span class="cm-marquee-dot"></span> Full-Stack Web Development</div>
-        <div class="cm-marquee-item"><span class="cm-marquee-dot"></span> High Performance Applications</div>
-        <div class="cm-marquee-item"><span class="cm-marquee-dot"></span> Modern React & Next.js</div>
-        <div class="cm-marquee-item"><span class="cm-marquee-dot"></span> Conversion Focused Aesthetics</div>
-        <div class="cm-marquee-item"><span class="cm-marquee-dot"></span> Available for Global Projects</div>
-      </div>
     </div>
   </main>
 
-  <!-- Metrics & Credibility Strip -->
-  <section class="cm-metrics-strip">
-    <div class="cm-container">
-      <div class="cm-metrics-grid">
-        <div class="cm-metric-box reveal">
-          <div class="cm-metric-number">4<span class="plus">+</span></div>
-          <div class="cm-metric-title">Years Experience</div>
-          <div class="cm-metric-sub">Building web apps & design systems</div>
+  <!-- Infinite Marquee Ribbon -->
+  <div class="cm-marquee-wrap">
+    <div class="cm-marquee-track">
+      <div class="cm-marquee-item"><span class="cm-marquee-dot"></span> UI/UX Design &amp; Architecture</div>
+      <div class="cm-marquee-item"><span class="cm-marquee-dot"></span> Full-Stack Web Development</div>
+      <div class="cm-marquee-item"><span class="cm-marquee-dot"></span> High Performance Applications</div>
+      <div class="cm-marquee-item"><span class="cm-marquee-dot"></span> Modern React &amp; Next.js</div>
+      <div class="cm-marquee-item"><span class="cm-marquee-dot"></span> Conversion Focused Aesthetics</div>
+      <div class="cm-marquee-item"><span class="cm-marquee-dot"></span> Available for Global Projects</div>
+      <!-- Duplication for infinite loop -->
+      <div class="cm-marquee-item"><span class="cm-marquee-dot"></span> UI/UX Design &amp; Architecture</div>
+      <div class="cm-marquee-item"><span class="cm-marquee-dot"></span> Full-Stack Web Development</div>
+      <div class="cm-marquee-item"><span class="cm-marquee-dot"></span> High Performance Applications</div>
+      <div class="cm-marquee-item"><span class="cm-marquee-dot"></span> Modern React &amp; Next.js</div>
+      <div class="cm-marquee-item"><span class="cm-marquee-dot"></span> Conversion Focused Aesthetics</div>
+      <div class="cm-marquee-item"><span class="cm-marquee-dot"></span> Available for Global Projects</div>
+    </div>
+  </div>
+
+  <!-- About Me Bento Section -->
+  <section id="about" class="pf-about-section">
+    <div class="pf-about-container">
+
+      <div class="pf-about-top">
+        <div class="reveal">
+          <span class="pf-about-eyebrow">
+            <i class="fas fa-asterisk"></i> About Me
+          </span>
         </div>
-        <div class="cm-metric-box reveal">
-          <div class="cm-metric-number">10<span class="plus">+</span></div>
-          <div class="cm-metric-title">Projects Shipped</div>
-          <div class="cm-metric-sub">Across e-commerce, SaaS & platforms</div>
-        </div>
-        <div class="cm-metric-box reveal">
-          <div class="cm-metric-number">100<span class="plus">%</span></div>
-          <div class="cm-metric-title">Client Satisfaction</div>
-          <div class="cm-metric-sub">Detail-oriented & on-time delivery</div>
-        </div>
-        <div class="cm-metric-box reveal">
-          <div class="cm-metric-number">99<span class="plus">/100</span></div>
-          <div class="cm-metric-title">Performance Score</div>
-          <div class="cm-metric-sub">Clean code & optimized assets</div>
+
+        <div class="pf-about-intro-col reveal">
+          <div class="pf-about-kicker">
+            <i class="fas fa-fingerprint"></i> The Designer &amp; Engineer
+          </div>
+          <h2 class="pf-about-headline">
+            Bridging the gap between <span class="pf-about-highlight">aesthetic beauty</span> &amp; technical precision.
+          </h2>
+          <div class="pf-about-copy">
+            <p>
+              Hello, I'm <strong>Josh</strong>. I operate at the intersection of product design and full-stack software development. With over four years of experience building digital products, I focus on turning complex challenges into streamlined, enjoyable experiences.
+            </p>
+            <p>
+              My philosophy is grounded in <strong>intentional craftsmanship</strong>: clean codebases, thoughtful typography, balanced whitespace, and purposeful micro-interactions that elevate brand value and convert users.
+            </p>
+          </div>
+
+          <div class="pf-about-actions">
+            <a href="contact.html" class="pf-about-cta">
+              <span class="pf-about-cta-label">Get In Touch</span>
+              <span class="pf-about-cta-arrow"><i class="fas fa-arrow-right"></i></span>
+            </a>
+            <a href="about.html" class="pf-about-secondary-link">
+              <span>Explore Full Story</span>
+              <i class="fas fa-arrow-up-right-from-square"></i>
+            </a>
+          </div>
         </div>
       </div>
+
+      <div class="pf-about-bento">
+        <div class="pf-about-photo-card reveal">
+          <img src="/profile.jpg" alt="Josh — Full Stack Developer & UI/UX Designer" />
+        </div>
+
+        <div class="pf-about-cards">
+          <div class="pf-bento-card pf-bento-stat reveal">
+            <div class="pf-bento-stat-labels">
+              <span>Years Crafting</span>
+              <span>Digital Products</span>
+            </div>
+            <span class="pf-bento-stat-num">4+</span>
+          </div>
+
+          <div class="pf-bento-card pf-bento-stat reveal">
+            <div class="pf-bento-stat-labels">
+              <span>Projects Shipped &amp;</span>
+              <span>Client Partnerships</span>
+            </div>
+            <span class="pf-bento-stat-num">10+</span>
+          </div>
+
+          <div class="pf-bento-card pf-bento-satisfaction reveal">
+            <div>
+              <div class="pf-bento-big-num">100%</div>
+              <div class="pf-bento-sub">Client Satisfaction Score</div>
+            </div>
+            <div class="pf-bento-sat-footer">
+              <span class="pf-rating-pill">
+                <i class="fas fa-star"></i> 4.9
+              </span>
+              <div class="pf-avatar-cluster" aria-hidden="true">
+                <span class="pf-avatar-dot pf-av-1">JK</span>
+                <span class="pf-avatar-dot pf-av-2">AM</span>
+                <span class="pf-avatar-dot pf-av-3">TO</span>
+                <span class="pf-avatar-dot pf-av-4">SL</span>
+                <span class="pf-avatar-dot pf-av-5">DN</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pf-bento-card pf-bento-craft reveal">
+            <h3 class="pf-bento-craft-title">
+              Intentional Craftsmanship,<br>Clean Execution
+            </h3>
+            <div class="pf-bento-pills-stage">
+              <span class="pf-bento-pill">UI/UX &amp; Product Design</span>
+              <span class="pf-bento-pill">Full-Stack Web Dev</span>
+              <span class="pf-bento-pill">Clean Codebases</span>
+              <span class="pf-bento-pill pf-bento-pill-tilted">Design Systems</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
     </div>
   </section>
 
-  <!-- Featured Works Teaser Section -->
-  <section class="cm-section">
-    <div class="cm-container">
-      <div class="cm-section-header reveal">
-        <div class="cm-section-tag">
-          <i class="fas fa-sparkles"></i> Selected Projects
+  <!-- Featured Works Section (Portfon Editorial Card Layout) -->
+  <section id="works" class="pf-work-section">
+    <div class="pf-work-container">
+
+      <div class="pf-work-header reveal">
+        <div class="pf-work-eyebrow">
+          <i class="fas fa-asterisk"></i> My Portfolio
         </div>
-        <h2 class="cm-section-title">Handcrafted digital products built with <span class="highlight">precision & code</span>.</h2>
-        <p class="cm-section-desc">A selection of recent platforms, e-commerce storefronts, and brand ecosystems designed and developed from scratch.</p>
+        <h2 class="pf-work-title">Projects That Delivered<br>Real Impact</h2>
       </div>
 
-      <div class="cm-projects-grid">
-        
-        <!-- Featured Project 1: LUXÉ -->
-        <div class="cm-project-card reveal" data-category="ecommerce">
-          <div class="cm-card-media">
-            <span class="cm-card-badge">Luxury &bull; 2026</span>
-            <img src="/luxe_ecommerce.jpg" alt="LUXÉ Luxury Storefront" class="cm-card-img" />
-          </div>
-          <div class="cm-card-content">
-            <div>
-              <div class="cm-card-tags">
-                <span class="cm-tag">E-Commerce</span>
-                <span class="cm-tag">JavaScript</span>
-                <span class="cm-tag">Luxury Brand</span>
-              </div>
-              <h3 class="cm-card-title">LUXÉ — Premium Lifestyle & Fashion</h3>
-              <p class="cm-card-desc">An ultra-modern luxury e-commerce platform crafted for high-end apparel, fine timepieces, and bespoke accessories with dark glassmorphism and real-time cart interactions.</p>
-            </div>
-            <div class="cm-card-footer">
-              <a href="https://luxe-e-commerce-eight.vercel.app/" target="_blank" rel="noopener" class="cm-btn-view">
-                <span>View Live Site</span>
-                <i class="fas fa-arrow-up-right-from-square"></i>
-              </a>
-              <a href="projects.html" class="cm-btn-icon-link" aria-label="Read Case Details">
-                <i class="fas fa-layer-group"></i>
-              </a>
-            </div>
-          </div>
-        </div>
+      <div class="pf-work-list">
 
-        <!-- Featured Project 2: FlySphere -->
-        <div class="cm-project-card reveal" data-category="web-apps">
-          <div class="cm-card-media">
-            <span class="cm-card-badge">Aviation &bull; 2025</span>
-            <img src="/fly_sphere.jpg" alt="FlySphere Brand" class="cm-card-img" />
+        <!-- Project 01: LUXÉ -->
+        <article class="pf-work-card reveal" data-category="ecommerce">
+          <div class="pf-work-card-top">
+            <h3 class="pf-work-card-title">LUXÉ — Premium Lifestyle &amp; Fashion</h3>
+            <span class="pf-work-card-index">01</span>
           </div>
-          <div class="cm-card-content">
-            <div>
-              <div class="cm-card-tags">
-                <span class="cm-tag">React</span>
-                <span class="cm-tag">Next.js</span>
-                <span class="cm-tag">Aviation</span>
-              </div>
-              <h3 class="cm-card-title">FlySphere Platform</h3>
-              <p class="cm-card-desc">A modernized multi-page digital aviation platform delivering seamless aircraft discovery, private charter solutions, and sleek fleet data presentation.</p>
-            </div>
-            <div class="cm-card-footer">
-              <a href="https://fly-sphere-drkzjhpwv-kutijoshua76-ais-projects.vercel.app" target="_blank" rel="noopener" class="cm-btn-view">
-                <span>View Live Site</span>
-                <i class="fas fa-arrow-up-right-from-square"></i>
-              </a>
-              <a href="projects.html" class="cm-btn-icon-link" aria-label="Read Case Details">
-                <i class="fas fa-layer-group"></i>
-              </a>
-            </div>
-          </div>
-        </div>
 
-        <!-- Featured Project 3: Trendy Threads -->
-        <div class="cm-project-card reveal" data-category="ecommerce">
-          <div class="cm-card-media">
-            <span class="cm-card-badge">E-Commerce &bull; 2025</span>
-            <img src="/trendy_threads.png" alt="Trendy Threads" class="cm-card-img" />
-          </div>
-          <div class="cm-card-content">
-            <div>
-              <div class="cm-card-tags">
-                <span class="cm-tag">Vite</span>
-                <span class="cm-tag">Tailwind</span>
-                <span class="cm-tag">UI/UX</span>
+          <div class="pf-work-card-body">
+            <div class="pf-work-info">
+              <div class="pf-work-tags">
+                <span class="pf-work-tag">E-Commerce</span>
+                <span class="pf-work-tag">JavaScript</span>
+                <span class="pf-work-tag">Luxury Brand</span>
               </div>
-              <h3 class="cm-card-title">Trendy Threads Store</h3>
-              <p class="cm-card-desc">A high-conversion multi-page e-commerce storefront for a modern apparel brand with refined catalog filtering, cart interactions, and modern styling.</p>
+              <p class="pf-work-desc">
+                An ultra-modern luxury e-commerce platform crafted for high-end apparel, fine timepieces, and bespoke accessories with refined visuals and real-time cart interactions.
+              </p>
+              <div class="pf-work-footer">
+                <a href="https://luxe-e-commerce-eight.vercel.app/" target="_blank" rel="noopener" class="pf-about-cta">
+                  <span class="pf-about-cta-label">Explore Project</span>
+                  <span class="pf-about-cta-arrow"><i class="fas fa-arrow-right"></i></span>
+                </a>
+              </div>
             </div>
-            <div class="cm-card-footer">
-              <a href="https://clothing-brand-website-mi7ehdv47-kutijoshua76-ais-projects.vercel.app" target="_blank" rel="noopener" class="cm-btn-view">
-                <span>View Live Site</span>
-                <i class="fas fa-arrow-up-right-from-square"></i>
-              </a>
-              <a href="projects.html" class="cm-btn-icon-link" aria-label="Read Case Details">
-                <i class="fas fa-layer-group"></i>
-              </a>
-            </div>
-          </div>
-        </div>
 
-        <!-- Featured Project 4: Hair by Helen -->
-        <div class="cm-project-card reveal" data-category="ecommerce">
-          <div class="cm-card-media">
-            <span class="cm-card-badge">Brand Store &bull; 2024</span>
-            <img src="/hair_by_helen.png" alt="Hair by Helen Store" class="cm-card-img" />
-          </div>
-          <div class="cm-card-content">
-            <div>
-              <div class="cm-card-tags">
-                <span class="cm-tag">UI/UX</span>
-                <span class="cm-tag">E-Commerce</span>
-                <span class="cm-tag">Luxury</span>
-              </div>
-              <h3 class="cm-card-title">Hair by Helen Studio</h3>
-              <p class="cm-card-desc">An elegant digital storefront and appointment booking interface for a boutique salon brand with refined luxury styling and service catalogs.</p>
-            </div>
-            <div class="cm-card-footer">
-              <a href="https://hairbyhelen-br754jf9u-kutijoshua76-ais-projects.vercel.app" target="_blank" rel="noopener" class="cm-btn-view">
-                <span>View Live Site</span>
-                <i class="fas fa-arrow-up-right-from-square"></i>
-              </a>
-              <a href="projects.html" class="cm-btn-icon-link" aria-label="Read Case Details">
-                <i class="fas fa-layer-group"></i>
-              </a>
+            <div class="pf-work-media">
+              <img src="/luxe_ecommerce.jpg" alt="LUXÉ Luxury Storefront" />
             </div>
           </div>
-        </div>
+        </article>
 
       </div>
 
-      <div class="cm-explore-all-wrap reveal">
-        <a href="projects.html" class="cm-btn-secondary cm-btn-explore-all">
-          <span>Explore All Selected Works</span>
-          <i class="fas fa-arrow-right"></i>
+      <div class="pf-work-explore-wrap reveal">
+        <a href="projects.html" class="pf-about-cta">
+          <span class="pf-about-cta-label">View More</span>
+          <span class="pf-about-cta-arrow"><i class="fas fa-arrow-right"></i></span>
         </a>
       </div>
+
     </div>
   </section>
 
-  <!-- CTA Banner -->
-  <section class="cm-cta-section">
-    <div class="cm-container">
-      <div class="cm-cta-box reveal">
-        <h2 class="cm-cta-title">Have a project in mind? Let's build something exceptional.</h2>
-        <p class="cm-cta-desc">I am currently accepting new design and engineering contracts for forward-thinking clients and ambitious teams.</p>
-        <div class="cm-cta-actions">
-          <a href="contact.html" class="cm-btn-primary">
-            <span>Start a Project</span>
-            <i class="fas fa-arrow-right"></i>
-          </a>
-          <a href="about.html" class="cm-btn-secondary">
-            <span>Read About Me</span>
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="cm-footer">
-    <div class="cm-container">
-      <div class="cm-footer-grid">
-        <div class="cm-footer-brand">
-          <a href="index.html" class="cm-logo">
-            <span>Josh</span><span class="cm-logo-symbol">&reg;</span>
-          </a>
-          <p class="cm-footer-brand-desc">
-            Designing and developing digital experiences that fuse engineering excellence with sophisticated visual design.
-          </p>
-        </div>
-
-        <div>
-          <h4 class="cm-footer-col-title">Navigation</h4>
-          <div class="cm-footer-links">
-            <a href="index.html" class="cm-footer-link">Home</a>
-            <a href="about.html" class="cm-footer-link">About & Philosophy</a>
-            <a href="projects.html" class="cm-footer-link">Selected Work</a>
-            <a href="contact.html" class="cm-footer-link">Get In Touch</a>
-          </div>
-        </div>
-
-        <div>
-          <h4 class="cm-footer-col-title">Social Channels</h4>
-          <div class="cm-footer-links">
-            <a href="https://www.linkedin.com/in/kuti-joshua-53532836b" target="_blank" rel="noopener" class="cm-footer-link">LinkedIn</a>
-            <a href="https://x.com/Josh34981" target="_blank" rel="noopener" class="cm-footer-link">Twitter / X</a>
-            <a href="https://github.com/kutijoshua76-ai" target="_blank" rel="noopener" class="cm-footer-link">GitHub</a>
-            <a href="https://wa.me/message/GCAQ5Q5MFRXKP1" target="_blank" rel="noopener" class="cm-footer-link">WhatsApp</a>
-          </div>
-        </div>
-
-        <div>
-          <h4 class="cm-footer-col-title">Direct Inquiries</h4>
-          <div class="cm-footer-links">
-            <a href="mailto:kutijoshua76@gmail.com" class="cm-footer-link">kutijoshua76@gmail.com</a>
-            <span class="cm-footer-link cm-text-faint-custom">All locations, Currently in Nigeria</span>
-            <span class="cm-footer-link cm-text-online-custom">&bull; Open for Contracts</span>
-          </div>
-        </div>
+  <!-- Sapphire Contact CTA & Footer -->
+  <footer class="pf-sapphire-footer">
+    <div class="pf-sapphire-container">
+      <div class="pf-sapphire-top reveal">
+        <h2 class="pf-sapphire-title">Ready To Start<br>Something Great?</h2>
+        <a href="contact.html" class="pf-sapphire-cta">
+          <span class="pf-sapphire-cta-label">Book a Call</span>
+          <span class="pf-sapphire-cta-arrow"><i class="fas fa-arrow-right"></i></span>
+        </a>
       </div>
 
-      <div class="cm-footer-bottom">
-        <p class="cm-footer-copy">&copy; 2025 Josh&reg;. Crafted with intention and code.</p>
-        <p class="cm-footer-copy">Built with passion @ JOSH</p>
+      <div class="pf-footer-nav-grid reveal">
+        <a href="index.html" class="pf-footer-nav-card is-active">
+          <i class="fas fa-house"></i>
+          <span>Home</span>
+        </a>
+        <a href="about.html" class="pf-footer-nav-card">
+          <i class="fas fa-user"></i>
+          <span>About</span>
+        </a>
+        <a href="projects.html" class="pf-footer-nav-card">
+          <i class="fas fa-folder-open"></i>
+          <span>Portfolio</span>
+        </a>
+        <a href="contact.html" class="pf-footer-nav-card">
+          <i class="fas fa-paper-plane"></i>
+          <span>Contact</span>
+        </a>
+      </div>
+
+      <div class="pf-sapphire-divider"></div>
+
+      <div class="pf-sapphire-bottom">
+        <p class="pf-sapphire-credit">Designed &amp; Developed By Josh</p>
+
+        <div class="pf-sapphire-socials">
+          <a href="https://www.linkedin.com/in/kuti-joshua-53532836b" target="_blank" rel="noopener" class="pf-sapphire-social-btn" aria-label="LinkedIn">
+            <i class="fab fa-linkedin-in"></i>
+          </a>
+          <a href="https://x.com/Josh34981" target="_blank" rel="noopener" class="pf-sapphire-social-btn" aria-label="Twitter X">
+            <i class="fab fa-x-twitter"></i>
+          </a>
+          <a href="https://github.com/kutijoshua76-ai" target="_blank" rel="noopener" class="pf-sapphire-social-btn" aria-label="GitHub">
+            <i class="fab fa-github"></i>
+          </a>
+          <a href="https://wa.me/message/GCAQ5Q5MFRXKP1" target="_blank" rel="noopener" class="pf-sapphire-social-btn" aria-label="WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+          </a>
+        </div>
+
+        <div class="pf-sapphire-meta">
+          <a href="mailto:kutijoshua76@gmail.com">kutijoshua76@gmail.com</a>
+          <span>Nigeria</span>
+          <span>Open for Contracts</span>
+        </div>
       </div>
     </div>
   </footer>
