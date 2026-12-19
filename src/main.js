@@ -356,7 +356,7 @@ const setupContactForm = () => {
 
 // Ensure background motion videos stay strictly silent
 const setupSilentBackgroundVideos = () => {
-  const videos = document.querySelectorAll('.pf-process-video, .pf-about-video');
+  const videos = document.querySelectorAll('.pf-process-video, .pf-about-video, .pf-policies-video');
   if (!videos.length) return;
 
   videos.forEach(video => {
