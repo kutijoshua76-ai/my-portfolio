@@ -400,6 +400,65 @@ const setupStackingCards = () => {
   updateCards();
 };
 
+// FAQ Accordion & Category Filter Logic
+const setupFaqs = () => {
+  const faqItems = Array.from(document.querySelectorAll('.pf-faq-item'));
+  if (faqItems.length) {
+    faqItems.forEach(item => {
+      const btn = item.querySelector('.pf-faq-trigger');
+      if (!btn || btn.dataset.bound === 'true') return;
+      btn.dataset.bound = 'true';
+
+      btn.addEventListener('click', () => {
+        const isOpen = item.classList.contains('is-open');
+        const group = item.closest('.pf-faq-list');
+        if (group) {
+          group.querySelectorAll('.pf-faq-item.is-open').forEach(openItem => {
+            if (openItem !== item) {
+              openItem.classList.remove('is-open');
+              openItem.querySelector('.pf-faq-trigger')?.setAttribute('aria-expanded', 'false');
+            }
+          });
+        }
+        item.classList.toggle('is-open', !isOpen);
+        btn.setAttribute('aria-expanded', String(!isOpen));
+      });
+    });
+  }
+
+  const faqFilters = Array.from(document.querySelectorAll('.pf-faq-filter-btn'));
+  if (faqFilters.length && faqItems.length) {
+    faqFilters.forEach(filterBtn => {
+      filterBtn.addEventListener('click', () => {
+        faqFilters.forEach(b => b.classList.remove('active'));
+        filterBtn.classList.add('active');
+
+        const selectedCat = filterBtn.getAttribute('data-faq-filter');
+        let firstVisible = null;
+
+        faqItems.forEach(item => {
+          const itemCat = item.getAttribute('data-faq-category') || '';
+          const matches = selectedCat === 'all' || itemCat === selectedCat;
+          item.style.display = matches ? '' : 'none';
+          if (matches && !firstVisible) firstVisible = item;
+          if (!matches) {
+            item.classList.remove('is-open');
+            item.querySelector('.pf-faq-trigger')?.setAttribute('aria-expanded', 'false');
+          }
+        });
+
+        const hasOpenVisible = faqItems.some(
+          item => item.style.display !== 'none' && item.classList.contains('is-open')
+        );
+        if (!hasOpenVisible && firstVisible) {
+          firstVisible.classList.add('is-open');
+          firstVisible.querySelector('.pf-faq-trigger')?.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+  }
+};
+
 // Initialize All Listeners safely regardless of script load timing
 const initApp = () => {
   handleActiveLink();
@@ -411,6 +470,7 @@ const initApp = () => {
   setupContactForm();
   setupSilentBackgroundVideos();
   setupStackingCards();
+  setupFaqs();
 };
 
 if (document.readyState === 'loading') {
