@@ -474,6 +474,108 @@ const setupFaqs = () => {
   }
 };
 
+// Mobile Pricing DisplayCards Deck + Pop-Out Full Details Modal
+const setupPricingDisplayCards = () => {
+  const deckCards = Array.from(document.querySelectorAll('.pf-display-card, .pf-deck-pill'));
+  const planCards = Array.from(document.querySelectorAll('.pf-pricing-grid .pf-plan-card'));
+  if (!deckCards.length || !planCards.length) return;
+
+  const plans = planCards.map(card => {
+    const cta = card.querySelector('.pf-plan-cta');
+    return {
+      tier: card.querySelector('.pf-plan-tier')?.textContent?.trim() || '',
+      name: card.querySelector('.pf-plan-name')?.textContent?.trim() || '',
+      price: card.querySelector('.pf-plan-price')?.textContent?.trim() || '',
+      approx: card.querySelector('.pf-plan-approx')?.textContent?.trim() || '',
+      desc: card.querySelector('.pf-plan-desc')?.textContent?.trim() || '',
+      items: Array.from(card.querySelectorAll('.pf-plan-list li')).map(li => li.textContent.trim()),
+      quoteHref: cta?.getAttribute('href') || 'contact.html'
+    };
+  });
+
+  let modal = document.getElementById('pfPlanModal');
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.id = 'pfPlanModal';
+    modal.className = 'pf-plan-modal';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-labelledby', 'pfModalPlanName');
+    modal.innerHTML = `
+      <div class="pf-plan-modal-dialog">
+        <button type="button" class="pf-plan-modal-close" aria-label="Close package details">
+          <i class="fas fa-times"></i>
+        </button>
+        <div class="pf-plan-modal-top">
+          <span class="pf-plan-modal-tier" id="pfModalPlanTier"></span>
+          <h3 class="pf-plan-modal-name" id="pfModalPlanName"></h3>
+          <div class="pf-plan-modal-price" id="pfModalPlanPrice"></div>
+          <p class="pf-plan-modal-approx" id="pfModalPlanApprox"></p>
+          <p class="pf-plan-modal-desc" id="pfModalPlanDesc"></p>
+        </div>
+        <div class="pf-plan-modal-body">
+          <h4 class="pf-plan-included-title" style="color:#111218;">What&rsquo;s Included:</h4>
+          <ul class="pf-plan-modal-list" id="pfModalPlanList"></ul>
+          <a href="contact.html" class="pf-plan-cta" id="pfModalPlanCta">
+            <span class="pf-plan-cta-label">Get a Quote</span>
+            <span class="pf-plan-cta-arrow"><i class="fas fa-arrow-right"></i></span>
+          </a>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(modal);
+  }
+
+  const closeModal = () => {
+    modal.classList.remove('is-open');
+    document.body.style.overflow = '';
+  };
+
+  const openModal = (planIndex) => {
+    const plan = plans[planIndex];
+    if (!plan) return;
+
+    document.getElementById('pfModalPlanTier').textContent = plan.tier;
+    document.getElementById('pfModalPlanName').textContent = plan.name;
+    document.getElementById('pfModalPlanPrice').textContent = plan.price;
+    document.getElementById('pfModalPlanApprox').textContent = plan.approx;
+    document.getElementById('pfModalPlanDesc').textContent = plan.desc;
+
+    const listEl = document.getElementById('pfModalPlanList');
+    listEl.innerHTML = '';
+    plan.items.forEach(text => {
+      const li = document.createElement('li');
+      li.textContent = text;
+      listEl.appendChild(li);
+    });
+
+    document.getElementById('pfModalPlanCta').setAttribute('href', plan.quoteHref);
+
+    modal.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+  };
+
+  deckCards.forEach(trigger => {
+    if (trigger.dataset.bound === 'true') return;
+    trigger.dataset.bound = 'true';
+    trigger.addEventListener('click', () => {
+      const idx = Number(trigger.getAttribute('data-plan-index'));
+      if (!Number.isNaN(idx)) openModal(idx);
+    });
+  });
+
+  if (modal.dataset.bound !== 'true') {
+    modal.dataset.bound = 'true';
+    modal.querySelector('.pf-plan-modal-close')?.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('is-open')) closeModal();
+    });
+  }
+};
+
 // Initialize All Listeners safely regardless of script load timing
 const initApp = () => {
   handleActiveLink();
@@ -486,6 +588,7 @@ const initApp = () => {
   setupSilentBackgroundVideos();
   setupStackingCards();
   setupFaqs();
+  setupPricingDisplayCards();
 };
 
 if (document.readyState === 'loading') {

@@ -5508,3 +5508,463 @@ body.portfon-theme .cm-btn-submit:hover {
     gap: 1.35rem;
   }
 }
+
+/* ==========================================================================
+   MOBILE DISPLAY CARDS DECK & POP-OUT PLAN MODAL (Inspired by DisplayCards)
+   ========================================================================== */
+
+.pf-display-deck-wrap {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .pf-pricing-grid {
+    display: none;
+  }
+
+  .pf-display-deck-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.35rem;
+    width: 100%;
+  }
+}
+
+.pf-deck-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: rgba(226, 232, 240, 0.85);
+  padding: 0.35rem 0.9rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.pf-deck-hint i {
+  color: #93afff;
+  font-size: 0.78rem;
+}
+
+.pf-display-deck {
+  display: grid;
+  grid-template-areas: 'stack';
+  place-items: center;
+  width: 100%;
+  padding: 1rem 0 7.75rem;
+  position: relative;
+}
+
+.pf-display-card {
+  grid-area: stack;
+  position: relative;
+  width: min(296px, calc(100vw - 4.25rem));
+  min-height: 146px;
+  padding: 1rem 1.2rem;
+  border-radius: 18px;
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  background: rgba(14, 38, 114, 0.82);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  color: #ffffff;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.45rem;
+  cursor: pointer;
+  user-select: none;
+  overflow: hidden;
+  box-shadow: 0 18px 42px rgba(2, 10, 42, 0.42);
+  transform: translate(var(--dx, 0px), var(--dy, 0px)) skewY(-6deg);
+  transition:
+    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.55s ease,
+    border-color 0.35s ease,
+    background 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+/* Right-side fade sheen matching DisplayCards ::after */
+.pf-display-card::after {
+  content: '';
+  position: absolute;
+  right: -2px;
+  top: -5%;
+  height: 110%;
+  width: 48%;
+  background: linear-gradient(to left, rgba(6, 31, 109, 0.42) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+/* Dimmed grayscale overlay for back stacked cards matching DisplayCards ::before */
+.pf-display-card.is-muted {
+  filter: grayscale(70%) brightness(0.84);
+}
+
+.pf-display-card.is-muted::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  background: rgba(4, 21, 77, 0.34);
+  transition: opacity 0.45s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.pf-display-card:hover,
+.pf-display-card:focus-visible,
+.pf-display-card.is-active {
+  filter: grayscale(0%) brightness(1);
+  border-color: rgba(147, 175, 255, 0.75);
+  box-shadow: 0 24px 56px rgba(2, 10, 42, 0.56);
+  outline: none;
+}
+
+.pf-display-card.is-muted:hover::before,
+.pf-display-card.is-muted:focus-visible::before,
+.pf-display-card.is-active::before {
+  opacity: 0;
+}
+
+.pf-display-card-1 {
+  --dx: -14px;
+  --dy: 0px;
+  z-index: 1;
+}
+
+.pf-display-card-1:hover,
+.pf-display-card-1:focus-visible {
+  transform: translate(-14px, -16px) skewY(-6deg);
+  z-index: 5;
+}
+
+.pf-display-card-2 {
+  --dx: 0px;
+  --dy: 56px;
+  z-index: 2;
+  background: rgba(255, 255, 255, 0.96);
+  border-color: #ffffff;
+  color: #111218;
+}
+
+.pf-display-card-2::after {
+  background: linear-gradient(to left, rgba(226, 232, 244, 0.65) 0%, transparent 100%);
+}
+
+.pf-display-card-2.is-muted::before {
+  background: rgba(219, 224, 237, 0.32);
+}
+
+.pf-display-card-2:hover,
+.pf-display-card-2:focus-visible {
+  transform: translate(0px, 38px) skewY(-6deg);
+  z-index: 5;
+}
+
+.pf-display-card-3 {
+  --dx: 14px;
+  --dy: 112px;
+  z-index: 3;
+  background: linear-gradient(155deg, rgba(16, 46, 134, 0.94) 0%, rgba(8, 28, 92, 0.96) 100%);
+  border-color: rgba(130, 162, 255, 0.45);
+}
+
+.pf-display-card-3:hover,
+.pf-display-card-3:focus-visible {
+  transform: translate(14px, 94px) skewY(-6deg);
+  z-index: 5;
+}
+
+.pf-dc-head {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.pf-dc-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.pf-dc-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #2b54eb;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(43, 84, 235, 0.35);
+}
+
+.pf-dc-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #93afff;
+  letter-spacing: -0.01em;
+}
+
+.pf-display-card-2 .pf-dc-title {
+  color: #2b54eb;
+}
+
+.pf-dc-badge {
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.55rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #e2e8f0;
+  white-space: nowrap;
+}
+
+.pf-display-card-2 .pf-dc-badge {
+  background: #2b54eb;
+  color: #ffffff;
+}
+
+.pf-dc-price {
+  position: relative;
+  z-index: 2;
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: #ffffff;
+}
+
+.pf-display-card-2 .pf-dc-price {
+  color: #111218;
+}
+
+.pf-dc-foot {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: rgba(226, 232, 240, 0.85);
+}
+
+.pf-display-card-2 .pf-dc-foot {
+  color: #4a4e60;
+}
+
+.pf-dc-tap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.pf-display-card-2 .pf-dc-tap {
+  color: #2b54eb;
+}
+
+/* Quick Tier Selector Pills Below Deck */
+.pf-deck-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.55rem;
+}
+
+.pf-deck-pill {
+  padding: 0.52rem 1rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.pf-deck-pill:hover,
+.pf-deck-pill.is-featured {
+  background: #ffffff;
+  color: #061f6d;
+  border-color: #ffffff;
+}
+
+/* Pop-Out Plan Details Modal */
+.pf-plan-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.15rem;
+  background: rgba(3, 10, 34, 0.76);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.28s ease, visibility 0.28s ease;
+}
+
+.pf-plan-modal.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.pf-plan-modal-dialog {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  max-height: calc(100vh - 2.5rem);
+  overflow-y: auto;
+  border-radius: 24px;
+  padding: 1rem;
+  background: #ffffff;
+  color: #111218;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 32px 80px rgba(2, 10, 42, 0.55);
+  transform: translateY(20px) scale(0.95);
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pf-plan-modal.is-open .pf-plan-modal-dialog {
+  transform: translateY(0) scale(1);
+}
+
+.pf-plan-modal-close {
+  position: absolute;
+  top: 1.35rem;
+  right: 1.35rem;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(17, 18, 24, 0.1);
+  background: #ffffff;
+  color: #111218;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  cursor: pointer;
+  z-index: 3;
+  transition: all 0.2s ease;
+}
+
+.pf-plan-modal-close:hover {
+  background: #111218;
+  color: #ffffff;
+}
+
+.pf-plan-modal-top {
+  border-radius: 16px;
+  padding: 1.3rem 2.75rem 1.3rem 1.3rem;
+  background: #eef1f7;
+}
+
+.pf-plan-modal-tier {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: #2b54eb;
+  margin-bottom: 0.35rem;
+}
+
+.pf-plan-modal-name {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #111218;
+  margin-bottom: 0.35rem;
+}
+
+.pf-plan-modal-price {
+  font-family: 'Outfit', sans-serif;
+  font-size: 2.15rem;
+  font-weight: 700;
+  color: #111218;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+}
+
+.pf-plan-modal-approx {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #4a4e60;
+  margin: 0.25rem 0 0.65rem;
+}
+
+.pf-plan-modal-desc {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: #4a4e60;
+}
+
+.pf-plan-modal-body {
+  padding: 1.25rem 0.75rem 0.5rem;
+}
+
+.pf-plan-modal-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.62rem;
+}
+
+.pf-plan-modal-list li {
+  position: relative;
+  padding-left: 1.1rem;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: #262936;
+}
+
+.pf-plan-modal-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.45em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #2b54eb;
+}
+
+.pf-plan-modal-dialog .pf-plan-cta-label,
+.pf-plan-modal-dialog .pf-plan-cta-arrow {
+  background: #111218;
+  color: #ffffff;
+}
+
+.pf-plan-modal-dialog .pf-plan-cta:hover .pf-plan-cta-label,
+.pf-plan-modal-dialog .pf-plan-cta:hover .pf-plan-cta-arrow {
+  background: #2b54eb;
+  color: #ffffff;
+}
