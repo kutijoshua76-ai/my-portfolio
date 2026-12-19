@@ -136,6 +136,21 @@ const setupContactForm = () => {
   if (!form || form.dataset.bound === 'true') return;
   form.dataset.bound = 'true';
 
+  // Pre-fill selected package or service if navigated from Pricing Get a Quote
+  const params = new URLSearchParams(window.location.search);
+  const selectedPlan = params.get('plan');
+  const selectedFocus = params.get('focus');
+  if (selectedFocus) {
+    const radio = form.querySelector(`input[name="projectType"][value="${selectedFocus}"]`);
+    if (radio) radio.checked = true;
+  }
+  if (selectedPlan) {
+    const msgInput = document.getElementById('clientMessage');
+    if (msgInput && !msgInput.value.trim()) {
+      msgInput.value = `Hi Josh, I would like to request a quote for: ${selectedPlan}.\n\nProject details: `;
+    }
+  }
+
   const statusEl = document.getElementById('cmFormStatus');
   const setStatus = (type, htmlMessage) => {
     if (!statusEl) return;

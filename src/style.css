@@ -4804,3 +4804,707 @@ body.portfon-theme .cm-btn-submit:hover {
     justify-content: center;
   }
 }
+
+/* ==========================================================================
+   PORTFON PRICING PLANS & POLICIES (Royal Sapphire Blueprint UI)
+   ========================================================================== */
+
+.pf-pricing-section {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 24%, #0d329e 0%, #061f6d 48%, #03154d 100%);
+  color: #ffffff;
+  padding: clamp(4.5rem, 7vw, 6.5rem) 0;
+}
+
+.pf-pricing-page-hero {
+  padding-top: clamp(7.5rem, 11vw, 9.25rem);
+}
+
+.pf-pricing-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 4vw, 3rem);
+  position: relative;
+  z-index: 2;
+}
+
+.pf-pricing-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto clamp(2.5rem, 4.5vw, 3.5rem);
+}
+
+.pf-pricing-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.88);
+  margin-bottom: 0.9rem;
+}
+
+.pf-pricing-eyebrow i {
+  color: #6b8cff;
+  font-size: 0.9rem;
+}
+
+.pf-pricing-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(2.05rem, 3.8vw, 3.2rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  margin-bottom: 0.95rem;
+}
+
+.pf-pricing-subtitle {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: rgba(226, 232, 240, 0.84);
+}
+
+/* 3-Tier Plans Grid */
+.pf-pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.35rem;
+  align-items: stretch;
+}
+
+.pf-plan-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 22px;
+  padding: 0.9rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 22px 52px rgba(2, 10, 42, 0.35);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.pf-plan-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(130, 162, 255, 0.5);
+  box-shadow: 0 28px 64px rgba(2, 10, 42, 0.45);
+}
+
+/* Featured Most Popular White Card (Exact match to reference Growth card) */
+.pf-plan-card.is-popular {
+  background: #ffffff;
+  color: #111218;
+  border: 1px solid #ffffff;
+  box-shadow: 0 26px 65px rgba(2, 12, 48, 0.42);
+}
+
+.pf-plan-top-box {
+  border-radius: 16px;
+  padding: 1.35rem 1.35rem 1.45rem;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.pf-plan-card.is-popular .pf-plan-top-box {
+  background: #eef1f7;
+  border-color: rgba(17, 18, 24, 0.04);
+}
+
+.pf-plan-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.55rem;
+}
+
+.pf-plan-tier {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: #93afff;
+}
+
+.pf-plan-card.is-popular .pf-plan-tier {
+  color: #2b54eb;
+}
+
+.pf-plan-star {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.pf-plan-card.is-popular .pf-plan-star {
+  color: #2b54eb;
+}
+
+.pf-plan-name {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 0.45rem;
+  letter-spacing: -0.02em;
+}
+
+.pf-plan-card.is-popular .pf-plan-name {
+  color: #111218;
+}
+
+.pf-plan-price-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.35rem;
+}
+
+.pf-plan-price {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(2rem, 3vw, 2.5rem);
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.pf-plan-card.is-popular .pf-plan-price {
+  color: #111218;
+}
+
+.pf-plan-approx {
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: rgba(226, 232, 240, 0.78);
+  margin-bottom: 0.75rem;
+}
+
+.pf-plan-card.is-popular .pf-plan-approx {
+  color: #4a4e60;
+}
+
+.pf-plan-desc {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: rgba(226, 232, 240, 0.88);
+}
+
+.pf-plan-card.is-popular .pf-plan-desc {
+  color: #4a4e60;
+}
+
+.pf-plan-body {
+  padding: 1.35rem 1.25rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.pf-plan-included-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 0.85rem;
+}
+
+.pf-plan-card.is-popular .pf-plan-included-title {
+  color: #111218;
+}
+
+.pf-plan-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.68rem;
+  flex: 1;
+}
+
+.pf-plan-list li {
+  position: relative;
+  padding-left: 1.05rem;
+  font-size: 0.87rem;
+  line-height: 1.45;
+  color: rgba(241, 245, 249, 0.92);
+}
+
+.pf-plan-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.45em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #6085ff;
+}
+
+.pf-plan-card.is-popular .pf-plan-list li {
+  color: #262936;
+}
+
+.pf-plan-card.is-popular .pf-plan-list li::before {
+  background: #2b54eb;
+}
+
+/* Plan CTA Button + Arrow */
+.pf-plan-cta {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: 100%;
+  text-decoration: none;
+}
+
+.pf-plan-cta-label {
+  flex: 1;
+  text-align: center;
+  padding: 0.82rem 1.25rem;
+  border-radius: 9999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pf-plan-cta-arrow {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.82rem;
+  flex-shrink: 0;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pf-plan-cta:hover .pf-plan-cta-label,
+.pf-plan-cta:hover .pf-plan-cta-arrow {
+  background: #ffffff;
+  color: #061f6d;
+  transform: translateY(-2px);
+}
+
+.pf-plan-card.is-popular .pf-plan-cta-label,
+.pf-plan-card.is-popular .pf-plan-cta-arrow {
+  background: #111218;
+  color: #ffffff;
+}
+
+.pf-plan-card.is-popular .pf-plan-cta:hover .pf-plan-cta-label,
+.pf-plan-card.is-popular .pf-plan-cta:hover .pf-plan-cta-arrow {
+  background: #2b54eb;
+  color: #ffffff;
+}
+
+/* Important Proposal Note Banner */
+.pf-pricing-note {
+  margin-top: 1.75rem;
+  padding: 1.15rem 1.45rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: rgba(241, 245, 249, 0.9);
+}
+
+.pf-pricing-note i {
+  color: #93afff;
+  margin-top: 0.2rem;
+  flex-shrink: 0;
+}
+
+/* Service Starting Rates Section */
+.pf-services-rate-section {
+  background: #edf0f7;
+  padding: clamp(4rem, 6.5vw, 5.5rem) 0;
+  border-bottom: 1px solid rgba(17, 18, 24, 0.06);
+}
+
+.pf-services-rate-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.2rem;
+}
+
+.pf-rate-card {
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.98);
+  border-radius: 20px;
+  padding: 1.55rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  box-shadow: 0 14px 34px rgba(18, 20, 32, 0.04);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.pf-rate-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 44px rgba(18, 20, 32, 0.08);
+  border-color: rgba(43, 84, 235, 0.28);
+}
+
+.pf-rate-card.is-primary {
+  background: linear-gradient(160deg, #0b2678 0%, #173ca8 100%);
+  border-color: rgba(91, 130, 255, 0.45);
+  color: #ffffff;
+  box-shadow: 0 20px 48px rgba(11, 38, 120, 0.22);
+}
+
+.pf-rate-badge {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  padding: 0.28rem 0.65rem;
+  border-radius: 9999px;
+  background: #eff2f8;
+  color: #2b54eb;
+  margin-bottom: 0.7rem;
+}
+
+.pf-rate-card.is-primary .pf-rate-badge {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.pf-rate-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #111218;
+  margin-bottom: 0.55rem;
+}
+
+.pf-rate-card.is-primary .pf-rate-title {
+  color: #ffffff;
+}
+
+.pf-rate-price {
+  font-family: 'Outfit', sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #111218;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+
+.pf-rate-card.is-primary .pf-rate-price {
+  color: #ffffff;
+}
+
+.pf-rate-usd {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #4a4e60;
+  margin-top: 0.2rem;
+}
+
+.pf-rate-card.is-primary .pf-rate-usd {
+  color: rgba(226, 232, 240, 0.86);
+}
+
+.pf-rate-quote-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.68rem 1.05rem;
+  border-radius: 9999px;
+  background: #111218;
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.pf-rate-quote-btn:hover {
+  background: #2b54eb;
+  transform: translateY(-2px);
+}
+
+.pf-rate-card.is-primary .pf-rate-quote-btn {
+  background: #ffffff;
+  color: #111218;
+}
+
+.pf-rate-card.is-primary .pf-rate-quote-btn:hover {
+  background: #e2e8f0;
+}
+
+.pf-home-services-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-top: 1.75rem;
+}
+
+.pf-home-rate-pill {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 18px;
+  padding: 1.15rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.85rem;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.pf-home-rate-pill:hover {
+  transform: translateY(-3px);
+  border-color: rgba(147, 175, 255, 0.55);
+}
+
+.pf-home-rate-pill.is-primary {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(147, 175, 255, 0.5);
+}
+
+.pf-home-rate-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.pf-home-rate-name {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.pf-home-rate-primary-tag {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  padding: 0.2rem 0.5rem;
+  border-radius: 9999px;
+  background: #ffffff;
+  color: #061f6d;
+}
+
+.pf-home-rate-amt {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.1;
+}
+
+.pf-home-rate-usd {
+  font-size: 0.8rem;
+  color: rgba(226, 232, 240, 0.8);
+}
+
+.pf-home-rate-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.55rem 0.95rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.pf-home-rate-link:hover {
+  background: #ffffff;
+  color: #061f6d;
+}
+
+.pf-pricing-more-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+/* Pricing Policies Section */
+.pf-policies-section {
+  background: #e9ecf5;
+  padding: clamp(4rem, 6.5vw, 5.5rem) 0;
+}
+
+.pf-policies-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin-bottom: 2.25rem;
+}
+
+.pf-policy-card {
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.98);
+  border-radius: 20px;
+  padding: 1.6rem 1.5rem;
+  box-shadow: 0 14px 34px rgba(18, 20, 32, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.pf-policy-card.is-wide {
+  grid-column: span 2;
+}
+
+.pf-policy-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: rgba(43, 84, 235, 0.1);
+  color: #2b54eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+}
+
+.pf-policy-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #111218;
+}
+
+.pf-policy-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.pf-policy-list li {
+  position: relative;
+  padding-left: 1rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: #4a4e60;
+}
+
+.pf-policy-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #2b54eb;
+}
+
+/* Custom Quotation Banner */
+.pf-custom-quote-banner {
+  border-radius: 24px;
+  padding: clamp(2rem, 4vw, 3rem);
+  background: linear-gradient(135deg, #0b2678 0%, #173ca8 100%);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  box-shadow: 0 22px 54px rgba(11, 38, 120, 0.22);
+}
+
+.pf-custom-quote-kicker {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #93afff;
+  margin-bottom: 0.55rem;
+}
+
+.pf-custom-quote-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 0.5rem;
+}
+
+.pf-custom-quote-desc {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.92rem;
+  color: rgba(226, 232, 240, 0.88);
+  max-width: 600px;
+}
+
+@media (max-width: 1024px) {
+  .pf-pricing-grid {
+    grid-template-columns: 1fr;
+    max-width: 540px;
+    margin: 0 auto;
+  }
+
+  .pf-services-rate-grid,
+  .pf-home-services-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .pf-policies-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .pf-policy-card.is-wide {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 768px) {
+  .pf-pricing-section {
+    padding: 3.5rem 0;
+  }
+
+  .pf-pricing-page-hero {
+    padding-top: 6rem;
+  }
+
+  .pf-services-rate-grid,
+  .pf-home-services-strip,
+  .pf-policies-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pf-policy-card.is-wide {
+    grid-column: span 1;
+  }
+
+  .pf-custom-quote-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.35rem;
+  }
+}
