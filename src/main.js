@@ -576,6 +576,69 @@ const setupPricingDisplayCards = () => {
   }
 };
 
+// Seasonal Festive Santa Cap (Active Dec 1 – Jan 5, Auto-Removed Starting Jan 6)
+const isFestiveSeason = (now = new Date()) => {
+  const params = new URLSearchParams(window.location.search);
+  const override = params.get('festive');
+  if (override === '1') return true;
+  if (override === '0') return false;
+
+  const month = now.getMonth(); // 0 = Jan, 11 = Dec
+  const day = now.getDate();
+  return month === 11 || (month === 0 && day <= 5);
+};
+
+const setupFestiveSeason = () => {
+  if (!isFestiveSeason()) {
+    document.querySelectorAll('.pf-festive-cap').forEach(el => el.remove());
+    return;
+  }
+
+  // 1. Place Santa cap on top of the brand logo icon across all pages
+  document.querySelectorAll('.pf-logo').forEach(logo => {
+    const icon = logo.querySelector('.pf-logo-icon');
+    if (!icon || logo.querySelector('.pf-festive-cap--logo')) return;
+
+    let badge = icon.parentElement;
+    if (!badge || !badge.classList.contains('pf-logo-badge')) {
+      badge = document.createElement('span');
+      badge.className = 'pf-logo-badge';
+      logo.insertBefore(badge, icon);
+      badge.appendChild(icon);
+    }
+
+    const cap = document.createElement('img');
+    cap.src = '/santa-hat.png';
+    cap.alt = '';
+    cap.setAttribute('aria-hidden', 'true');
+    cap.className = 'pf-festive-cap pf-festive-cap--logo';
+    badge.appendChild(cap);
+  });
+
+  // 2. Place Santa cap on top of the letter "D" of DEVELOPER on the homepage
+  const backdrop = document.querySelector('.pf-backdrop-text');
+  if (backdrop && !backdrop.querySelector('.pf-festive-cap--d')) {
+    const text = backdrop.getAttribute('data-text') || backdrop.textContent.trim();
+    if (text) {
+      backdrop.classList.add('has-festive-cap');
+      backdrop.textContent = '';
+
+      const word = document.createElement('span');
+      word.className = 'pf-backdrop-word';
+      word.setAttribute('data-text', text);
+      word.textContent = text;
+      backdrop.appendChild(word);
+
+      const cap = document.createElement('img');
+      cap.src = '/santa-hat.png';
+      cap.alt = '';
+      cap.setAttribute('aria-hidden', 'true');
+      cap.className = 'pf-festive-cap pf-festive-cap--d';
+      backdrop.appendChild(cap);
+    }
+  }
+};
+
 // Initialize All Listeners safely regardless of script load timing
 const initApp = () => {
   handleActiveLink();
@@ -589,6 +652,7 @@ const initApp = () => {
   setupStackingCards();
   setupFaqs();
   setupPricingDisplayCards();
+  setupFestiveSeason();
 };
 
 if (document.readyState === 'loading') {

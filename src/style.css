@@ -6046,3 +6046,114 @@ body.portfon-theme .cm-btn-submit:hover {
   background: #2b54eb;
   color: #ffffff;
 }
+
+/* ==========================================================================
+   SEASONAL FESTIVE CAP (Active Dec 1 - Jan 5, Auto-Removed After Jan 5)
+   ========================================================================== */
+
+.pf-logo-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pf-festive-cap {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  max-width: none;
+  display: block;
+}
+
+.pf-festive-cap--logo {
+  width: 116%;
+  height: auto;
+  top: -42%;
+  left: -21%;
+  z-index: 3;
+  transform: rotate(19deg);
+  transform-origin: 62% 72%;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.38));
+  transition:
+    width 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    top 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    left 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pf-header.scrolled .pf-festive-cap--logo {
+  width: 112%;
+  top: -41%;
+  left: -19%;
+}
+
+.pf-backdrop-text.has-festive-cap {
+  color: transparent;
+  -webkit-text-stroke: 0;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.pf-backdrop-text.has-festive-cap::after {
+  display: none;
+}
+
+.pf-backdrop-word {
+  position: relative;
+  display: inline-block;
+  color: rgba(255, 255, 255, 0.78);
+  -webkit-text-stroke: clamp(1px, 0.14vw, 2px) rgba(27, 37, 68, 0.34);
+  paint-order: stroke fill;
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    #000000 0%,
+    rgba(0, 0, 0, 0.85) 45%,
+    rgba(0, 0, 0, 0.18) 80%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    180deg,
+    #000000 0%,
+    rgba(0, 0, 0, 0.85) 45%,
+    rgba(0, 0, 0, 0.18) 80%,
+    transparent 100%
+  );
+}
+
+.pf-backdrop-word::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  color: rgba(255, 255, 255, 0.72);
+  -webkit-text-stroke: clamp(1px, 0.14vw, 2px) rgba(27, 37, 68, 0.34);
+  paint-order: stroke fill;
+  filter: blur(4px);
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    transparent 38%,
+    rgba(0, 0, 0, 0.65) 68%,
+    rgba(0, 0, 0, 0.2) 88%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    180deg,
+    transparent 38%,
+    rgba(0, 0, 0, 0.65) 68%,
+    rgba(0, 0, 0, 0.2) 88%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.pf-festive-cap--d {
+  width: 0.82em;
+  height: auto;
+  top: -0.18em;
+  left: -0.15em;
+  z-index: 2;
+  opacity: 0.94;
+  transform: rotate(19deg);
+  transform-origin: 62% 72%;
+  filter: drop-shadow(0 6px 14px rgba(17, 24, 39, 0.15));
+}
