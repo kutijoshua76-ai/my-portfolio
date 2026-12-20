@@ -2232,21 +2232,54 @@ body.portfon-theme {
   font-size: clamp(5.2rem, 15.8vw, 14.5rem);
   font-weight: 900;
   letter-spacing: 0.04em;
-  background: linear-gradient(
+  color: rgba(255, 255, 255, 0.78);
+  -webkit-text-stroke: clamp(1px, 0.14vw, 2px) rgba(27, 37, 68, 0.34);
+  paint-order: stroke fill;
+  -webkit-mask-image: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.92) 0%,
-    rgba(255, 255, 255, 0.4) 62%,
-    rgba(255, 255, 255, 0.0) 100%
+    #000000 0%,
+    rgba(0, 0, 0, 0.85) 45%,
+    rgba(0, 0, 0, 0.18) 80%,
+    transparent 100%
   );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  mask-image: linear-gradient(
+    180deg,
+    #000000 0%,
+    rgba(0, 0, 0, 0.85) 45%,
+    rgba(0, 0, 0, 0.18) 80%,
+    transparent 100%
+  );
   pointer-events: none;
   user-select: none;
   z-index: 1;
   line-height: 0.95;
   text-align: center;
   white-space: nowrap;
+}
+
+.pf-backdrop-text::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  color: rgba(255, 255, 255, 0.72);
+  -webkit-text-stroke: clamp(1px, 0.14vw, 2px) rgba(27, 37, 68, 0.34);
+  paint-order: stroke fill;
+  filter: blur(4px);
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    transparent 38%,
+    rgba(0, 0, 0, 0.65) 68%,
+    rgba(0, 0, 0, 0.2) 88%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    180deg,
+    transparent 38%,
+    rgba(0, 0, 0, 0.65) 68%,
+    rgba(0, 0, 0, 0.2) 88%,
+    transparent 100%
+  );
+  pointer-events: none;
 }
 
 /* Hero Content Stage */
