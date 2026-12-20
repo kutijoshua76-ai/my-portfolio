@@ -6158,10 +6158,8 @@ body.portfon-theme .cm-btn-submit:hover {
   filter: drop-shadow(0 6px 14px rgba(17, 24, 39, 0.15));
 }
 
-@media (max-width: 480px) {
+@media (max-width: 768px) {
   .pf-festive-cap--d {
-    width: 0.78em;
-    top: -0.16em;
-    left: -0.11em;
+    display: none;
   }
 }
