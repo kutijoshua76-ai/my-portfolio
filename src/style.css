@@ -1940,26 +1940,31 @@ body.portfon-theme {
 }
 
 .pf-logo-icon {
-  width: 34px;
-  height: 34px;
+  width: 38px;
+  height: 38px;
   background: linear-gradient(135deg, #355cf5 0%, #2b54eb 100%);
-  border-radius: 9px;
+  border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #ffffff;
-  font-weight: 800;
-  font-size: 16px;
-  font-family: 'Outfit', sans-serif;
+  overflow: hidden;
+  border: 1.5px solid rgba(147, 175, 255, 0.5);
   box-shadow: 0 4px 14px rgba(43, 84, 235, 0.4);
   transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  flex-shrink: 0;
+}
+
+.pf-logo-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .pf-header.scrolled .pf-logo-icon {
-  width: 28px;
-  height: 28px;
-  border-radius: 7px;
-  font-size: 13.5px;
+  width: 31px;
+  height: 31px;
+  border-radius: 8px;
 }
 
 .pf-logo-text {
