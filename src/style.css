@@ -6068,14 +6068,14 @@ body.portfon-theme .cm-btn-submit:hover {
 }
 
 .pf-festive-cap--logo {
-  width: 116%;
+  width: 59%;
   height: auto;
-  top: -42%;
-  left: -21%;
+  top: -4%;
+  left: 8%;
   z-index: 3;
-  transform: rotate(19deg);
+  transform: rotate(11deg);
   transform-origin: 62% 72%;
-  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.38));
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
   transition:
     width 0.35s cubic-bezier(0.16, 1, 0.3, 1),
     top 0.35s cubic-bezier(0.16, 1, 0.3, 1),
@@ -6083,9 +6083,9 @@ body.portfon-theme .cm-btn-submit:hover {
 }
 
 .pf-header.scrolled .pf-festive-cap--logo {
-  width: 112%;
-  top: -41%;
-  left: -19%;
+  width: 59%;
+  top: -4%;
+  left: 8%;
 }
 
 .pf-backdrop-text.has-festive-cap {

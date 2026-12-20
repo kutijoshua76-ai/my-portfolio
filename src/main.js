@@ -608,7 +608,7 @@ const setupFestiveSeason = () => {
     }
 
     const cap = document.createElement('img');
-    cap.src = '/santa-hat.png';
+    cap.src = '/santa-hat-worn.png';
     cap.alt = '';
     cap.setAttribute('aria-hidden', 'true');
     cap.className = 'pf-festive-cap pf-festive-cap--logo';
