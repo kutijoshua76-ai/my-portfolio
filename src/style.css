@@ -6163,3 +6163,393 @@ body.portfon-theme .cm-btn-submit:hover {
     display: none;
   }
 }
+
+/* ==========================================================================
+   CURRICULUM VITAE (CV) TRIGGER & RESPONSIVE VIEWER MODAL
+   ========================================================================== */
+
+.pf-hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.pf-cv-trigger {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button.pf-about-secondary-link.pf-cv-trigger {
+  font-family: inherit;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(17, 18, 24, 0.1);
+  padding: 0.75rem 1.45rem;
+}
+
+button.pf-about-secondary-link.pf-cv-trigger:hover {
+  background: #ffffff;
+  border-color: #2b54eb;
+  color: #2b54eb;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 1024px) {
+  .pf-hero-actions {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .pf-hero-actions {
+    margin-top: 1.05rem;
+  }
+
+  .pf-about-actions {
+    justify-content: flex-start;
+  }
+}
+
+.pf-cv-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.65rem, 2.5vw, 1.5rem);
+  background: rgba(11, 14, 24, 0.78);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.pf-cv-modal.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.pf-cv-dialog {
+  position: relative;
+  width: 100%;
+  max-width: 820px;
+  max-height: 90dvh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 22px;
+  background: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 28px 70px rgba(6, 10, 24, 0.48);
+  overflow: hidden;
+  transform: translateY(18px) scale(0.97);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pf-cv-modal.is-open .pf-cv-dialog {
+  transform: translateY(0) scale(1);
+}
+
+.pf-cv-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.35rem 1.5rem;
+  background: linear-gradient(135deg, #101528 0%, #19295e 65%, #2b54eb 100%);
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.pf-cv-modal-title-wrap {
+  min-width: 0;
+}
+
+.pf-cv-modal-kicker {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #9bb5ff;
+  margin-bottom: 0.25rem;
+}
+
+.pf-cv-modal-name {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(1.25rem, 2.8vw, 1.65rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0;
+  color: #ffffff;
+}
+
+.pf-cv-modal-sub {
+  font-size: 0.84rem;
+  color: rgba(235, 241, 255, 0.85);
+  margin: 0.2rem 0 0;
+}
+
+.pf-cv-modal-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.pf-cv-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 9999px;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.pf-cv-action-btn:hover {
+  background: #ffffff;
+  color: #111218;
+}
+
+.pf-cv-action-btn--primary {
+  background: #ffffff;
+  color: #111218;
+  border-color: #ffffff;
+}
+
+.pf-cv-action-btn--primary:hover {
+  background: #dbe6ff;
+  border-color: #dbe6ff;
+  color: #111218;
+}
+
+.pf-cv-close-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.pf-cv-close-btn:hover {
+  background: rgba(255, 255, 255, 0.24);
+  transform: rotate(90deg);
+}
+
+.pf-cv-body {
+  padding: 1.5rem 1.75rem 2rem;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  color: #1d2233;
+  font-size: 0.92rem;
+  line-height: 1.62;
+}
+
+.pf-cv-contact-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  padding: 0.75rem 1rem;
+  background: #f3f6fc;
+  border: 1px solid #e2e8f5;
+  border-radius: 12px;
+  margin-bottom: 1.35rem;
+  font-size: 0.82rem;
+}
+
+.pf-cv-contact-bar a,
+.pf-cv-contact-bar span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #26314d;
+  text-decoration: none;
+  word-break: break-word;
+}
+
+.pf-cv-contact-bar a:hover {
+  color: #2b54eb;
+  text-decoration: underline;
+}
+
+.pf-cv-contact-bar i {
+  color: #2b54eb;
+  font-size: 0.82rem;
+}
+
+.pf-cv-section {
+  margin-bottom: 1.35rem;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid #eaedf6;
+}
+
+.pf-cv-section:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.pf-cv-section-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #2b54eb;
+  margin: 0 0 0.65rem;
+}
+
+.pf-cv-entry {
+  margin-bottom: 0.95rem;
+}
+
+.pf-cv-entry:last-child {
+  margin-bottom: 0;
+}
+
+.pf-cv-entry-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  flex-wrap: wrap;
+}
+
+.pf-cv-entry-title {
+  font-weight: 700;
+  color: #111218;
+  font-size: 0.95rem;
+}
+
+.pf-cv-entry-meta {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #535c77;
+}
+
+.pf-cv-entry-role {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #2b54eb;
+  margin: 0.1rem 0 0.35rem;
+}
+
+.pf-cv-list {
+  margin: 0.35rem 0 0;
+  padding-left: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+}
+
+.pf-cv-list li {
+  color: #2d3348;
+}
+
+.pf-cv-list strong {
+  color: #111218;
+}
+
+.pf-cv-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.4rem;
+}
+
+.pf-cv-tag {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #1e294b;
+  background: #eff3fc;
+  border: 1px solid #dbe4fb;
+  padding: 0.28rem 0.68rem;
+  border-radius: 9999px;
+}
+
+@media (max-width: 640px) {
+  .pf-cv-modal-header {
+    flex-direction: column;
+    padding: 1.1rem 1.1rem;
+    position: relative;
+  }
+
+  .pf-cv-close-btn {
+    position: absolute;
+    top: 0.95rem;
+    right: 0.95rem;
+  }
+
+  .pf-cv-modal-title-wrap {
+    padding-right: 2.5rem;
+  }
+
+  .pf-cv-modal-controls {
+    width: 100%;
+  }
+
+  .pf-cv-action-btn {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .pf-cv-body {
+    padding: 1.15rem 1.1rem 1.5rem;
+    font-size: 0.87rem;
+  }
+}
+
+@media print {
+  body > *:not(#pfCvModal) {
+    display: none !important;
+  }
+
+  #pfCvModal {
+    position: static !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  .pf-cv-dialog {
+    max-width: 100% !important;
+    max-height: none !important;
+    box-shadow: none !important;
+    border: none !important;
+    transform: none !important;
+  }
+
+  .pf-cv-modal-controls {
+    display: none !important;
+  }
+
+  .pf-cv-body {
+    overflow: visible !important;
+    padding: 1rem 0 !important;
+  }
+}

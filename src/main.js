@@ -639,6 +639,235 @@ const setupFestiveSeason = () => {
   }
 };
 
+// Curriculum Vitae (CV) Interactive Viewer Modal
+const setupCvModal = () => {
+  const triggers = document.querySelectorAll('.pf-cv-trigger');
+  if (!triggers.length) return;
+
+  let modal = document.getElementById('pfCvModal');
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.id = 'pfCvModal';
+    modal.className = 'pf-cv-modal';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-labelledby', 'pfCvModalTitle');
+    modal.innerHTML = `
+      <div class="pf-cv-dialog">
+        <div class="pf-cv-modal-header">
+          <div class="pf-cv-modal-title-wrap">
+            <span class="pf-cv-modal-kicker">Curriculum Vitae</span>
+            <h2 class="pf-cv-modal-name" id="pfCvModalTitle">Kuti Joshua Godwin</h2>
+            <p class="pf-cv-modal-sub">Full-Stack Web Developer &amp; UI/UX Designer &bull; Ado-Ekiti, Nigeria</p>
+          </div>
+          <div class="pf-cv-modal-controls">
+            <a href="/Kuti-Joshua-Godwin-CV.docx" download="Kuti-Joshua-Godwin-CV.docx" class="pf-cv-action-btn pf-cv-action-btn--primary">
+              <i class="fas fa-download"></i> Download CV
+            </a>
+            <button type="button" class="pf-cv-action-btn" id="pfCvPrintBtn">
+              <i class="fas fa-print"></i> Save PDF
+            </button>
+            <button type="button" class="pf-cv-close-btn" aria-label="Close Curriculum Vitae">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="pf-cv-body">
+          <div class="pf-cv-contact-bar">
+            <span><i class="fas fa-location-dot"></i> Ado-Ekiti, Ekiti State, Nigeria</span>
+            <a href="tel:09072379168"><i class="fas fa-phone"></i> 09072379168</a>
+            <a href="mailto:kutijoshua76@gmail.com"><i class="fas fa-envelope"></i> kutijoshua76@gmail.com</a>
+            <a href="https://www.linkedin.com/in/kuti-joshua-53532836b" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i> linkedin.com/in/kuti-joshua-53532836b</a>
+            <a href="https://kutijoshua.vercel.app" target="_blank" rel="noopener"><i class="fas fa-globe"></i> kutijoshua.vercel.app</a>
+          </div>
+
+          <section class="pf-cv-section">
+            <h3 class="pf-cv-section-title">Professional Summary</h3>
+            <p>
+              Innovative Full-Stack Web Developer and Computer Science undergraduate with hands-on expertise in building scalable web applications, custom user interfaces, and digital automation systems. Proficient across front-end and back-end stacks including React, JavaScript, PHP, Python, and Tailwind CSS, with demonstrated success in delivering complete production-ready websites with SEO optimization. Adept at translating organizational requirements into clean, efficient code and automated digital workflows to solve real-world operational challenges.
+            </p>
+          </section>
+
+          <section class="pf-cv-section">
+            <h3 class="pf-cv-section-title">Technical Skills &amp; Competencies</h3>
+            <ul class="pf-cv-list">
+              <li><strong>Languages &amp; Core Tech:</strong> JavaScript (ES6+), HTML5, CSS3, PHP, Python, SQL.</li>
+              <li><strong>Frameworks &amp; Libraries:</strong> React.js, Tailwind CSS, Bootstrap.</li>
+              <li><strong>Database &amp; Backend:</strong> MySQL, Supabase, XAMPP &bull; <strong>Developer Tools:</strong> Git, GitHub, VS Code, Antigravity.</li>
+              <li><strong>UI/UX &amp; Design:</strong> Figma, Adobe Photoshop, Canva.</li>
+              <li><strong>Core Competencies:</strong> Full-Stack Web Development, Responsive Web Design, SEO Optimization, Database Management, System Automation, API Integration.</li>
+            </ul>
+          </section>
+
+          <section class="pf-cv-section">
+            <h3 class="pf-cv-section-title">Education</h3>
+            <div class="pf-cv-entry">
+              <div class="pf-cv-entry-head">
+                <span class="pf-cv-entry-title">Ekiti State University (EKSU), Ado-Ekiti, Ekiti State</span>
+                <span class="pf-cv-entry-meta">October 2024 &ndash; Present</span>
+              </div>
+              <div class="pf-cv-entry-role">Bachelor of Science (B.Sc.) in Computer Science (3rd Year)</div>
+            </div>
+            <div class="pf-cv-entry">
+              <div class="pf-cv-entry-head">
+                <span class="pf-cv-entry-title">Goodwill Comprehensive College, Ibadan, Oyo State</span>
+                <span class="pf-cv-entry-meta">May 2021</span>
+              </div>
+              <div class="pf-cv-entry-role">Senior School Certificate Examination (WASSCE / SSCE)</div>
+            </div>
+          </section>
+
+          <section class="pf-cv-section">
+            <h3 class="pf-cv-section-title">Professional Experience &amp; Hackathon</h3>
+            <div class="pf-cv-entry">
+              <div class="pf-cv-entry-head">
+                <span class="pf-cv-entry-title">Code Alpha</span>
+                <span class="pf-cv-entry-meta">May 2026</span>
+              </div>
+              <div class="pf-cv-entry-role">Full Stack Developer Intern</div>
+              <ul class="pf-cv-list">
+                <li><strong>Web Application Development:</strong> Developed responsive, user-centric web applications utilizing modern front-end frameworks and back-end integration.</li>
+                <li><strong>Collaborative Software Engineering:</strong> Partnered with cross-functional intern teams using Git and GitHub version control to write clean, modular, and maintainable code.</li>
+                <li><strong>Problem Solving &amp; Debugging:</strong> Tested, identified, and resolved cross-browser compatibility issues and code bugs to optimize application performance.</li>
+              </ul>
+            </div>
+
+            <div class="pf-cv-entry">
+              <div class="pf-cv-entry-head">
+                <span class="pf-cv-entry-title">Interswitch Discovery Series 2026 &ndash; EKSU</span>
+                <span class="pf-cv-entry-meta">October 28&ndash;30, 2026</span>
+              </div>
+              <div class="pf-cv-entry-role">Participant (Cofounder) | Team GetKrib &ndash; 2nd Place Hackathon Winners</div>
+              <ul class="pf-cv-list">
+                <li><strong>2nd Place Hackathon Achievement:</strong> Developed and presented an innovative solution with Team GetKrib, securing 2nd Place in the competition.</li>
+                <li><strong>Design Thinking Session:</strong> Explored human-centred problem-solving through the Empathize, Define, Ideate, Prototype, and Test processes.</li>
+                <li><strong>Product Integration Session:</strong> Learned about integrating technology, products, and business solutions, including integrating Interswitch&rsquo;s IPG payment gateway.</li>
+                <li><strong>Team Collaboration &amp; Pitching:</strong> Strengthened pitching and communication skills through solution-driven discussions and critical-thinking teamwork.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="pf-cv-section">
+            <h3 class="pf-cv-section-title">Key Web Development Projects</h3>
+            <div class="pf-cv-entry">
+              <div class="pf-cv-entry-head">
+                <span class="pf-cv-entry-title">RCCG Impact House Website, Ado-Ekiti, Ekiti State</span>
+                <span class="pf-cv-entry-meta">March 2026 &ndash; July 2026</span>
+              </div>
+              <div class="pf-cv-entry-role">Lead Developer</div>
+              <ul class="pf-cv-list">
+                <li><strong>Full-Stack Development:</strong> Designed, built, and launched a comprehensive church website featuring SEO optimization and media integration to digitize administrative workflows.</li>
+                <li><strong>Process Automation:</strong> Automated key manual church processes with dedicated modules for First Timers registration, Testimony submissions, Tithe &amp; Offering processing, and Workforce onboarding.</li>
+                <li><strong>Performance &amp; Responsiveness:</strong> Ensured complete multi-device responsiveness and optimized page loading speeds for seamless navigation.</li>
+              </ul>
+            </div>
+
+            <div class="pf-cv-entry">
+              <div class="pf-cv-entry-head">
+                <span class="pf-cv-entry-title">Transportation Management System</span>
+                <span class="pf-cv-entry-meta">September 2025 &ndash; January 2026</span>
+              </div>
+              <div class="pf-cv-entry-role">Full Stack Concept / Startup Project</div>
+              <ul class="pf-cv-list">
+                <li>Architected and coded a prototype transportation management system aimed at streamlining digital booking, route tracking, and log management.</li>
+              </ul>
+            </div>
+
+            <div class="pf-cv-entry">
+              <div class="pf-cv-entry-head">
+                <span class="pf-cv-entry-title">E-commerce Platform &amp; Investment Web Portal</span>
+                <span class="pf-cv-entry-meta">May &ndash; July 2026</span>
+              </div>
+              <div class="pf-cv-entry-role">Developer</div>
+              <ul class="pf-cv-list">
+                <li><strong>E-Commerce Portal:</strong> Built a functional e-commerce interface featuring dynamic product displays, cart state management, and user checkout flows.</li>
+                <li><strong>Investment Platform:</strong> Designed an interactive dashboard UI for financial and investment tracking with secure data inputs.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="pf-cv-section">
+            <h3 class="pf-cv-section-title">Certifications</h3>
+            <ul class="pf-cv-list">
+              <li>Full Stack Development Certificate: Code Alpha | June 2026</li>
+              <li>PROWIBO 2026 Tech Participant Certificate | May 2026</li>
+              <li>PROWIBO 2026 Dragon&rsquo;s Den Entrepreneurship Bootcamp Certificate (in partnership with Ford Credit) | September 2026</li>
+            </ul>
+          </section>
+
+          <section class="pf-cv-section">
+            <h3 class="pf-cv-section-title">Volunteering &amp; Tech Community</h3>
+            <div class="pf-cv-entry">
+              <div class="pf-cv-entry-head">
+                <span class="pf-cv-entry-title">GDSC / GDGOC Tech Hub Event (&ldquo;Build with AI&rdquo;), Ado-Ekiti</span>
+                <span class="pf-cv-entry-meta">May 2026</span>
+              </div>
+              <div class="pf-cv-entry-role">Media Team Member</div>
+              <ul class="pf-cv-list">
+                <li>Served on the media team for the Google Developer Student Club (GDSC) campus bootcamp, leading media coverage, documentation, and promotional content distribution.</li>
+              </ul>
+            </div>
+            <div class="pf-cv-entry">
+              <div class="pf-cv-entry-head">
+                <span class="pf-cv-entry-title">PROWIBO 2026 Tech Event, Ekiti State University, Ado-Ekiti</span>
+                <span class="pf-cv-entry-meta">June &ndash; July 2026</span>
+              </div>
+              <div class="pf-cv-entry-role">Participant &amp; Trainee</div>
+              <ul class="pf-cv-list">
+                <li>Participated in an intensive tech training program covering emerging software skills, underwent formal assessments/testing, and earned a certificate of completion.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="pf-cv-section">
+            <h3 class="pf-cv-section-title">Soft Skills &amp; Referees</h3>
+            <div class="pf-cv-tags">
+              <span class="pf-cv-tag">Problem Solving &amp; Critical Thinking</span>
+              <span class="pf-cv-tag">Teamwork &amp; Cross-functional Collaboration</span>
+              <span class="pf-cv-tag">Leadership &amp; Event Coordination</span>
+              <span class="pf-cv-tag">Technical Communication</span>
+              <span class="pf-cv-tag">Creative System Design</span>
+            </div>
+            <p style="margin: 0.85rem 0 0; font-size: 0.85rem; color: #535c77;">
+              <strong>Referees:</strong> Available upon request.
+            </p>
+          </section>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(modal);
+  }
+
+  const closeModal = () => {
+    modal.classList.remove('is-open');
+    document.body.style.overflow = '';
+  };
+
+  const openModal = () => {
+    modal.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+  };
+
+  triggers.forEach(btn => {
+    if (btn.dataset.cvBound === 'true') return;
+    btn.dataset.cvBound = 'true';
+    btn.addEventListener('click', openModal);
+  });
+
+  if (modal.dataset.cvBound !== 'true') {
+    modal.dataset.cvBound = 'true';
+    modal.querySelector('.pf-cv-close-btn')?.addEventListener('click', closeModal);
+    modal.querySelector('#pfCvPrintBtn')?.addEventListener('click', () => window.print());
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('is-open')) closeModal();
+    });
+  }
+};
+
 // Initialize All Listeners safely regardless of script load timing
 const initApp = () => {
   handleActiveLink();
@@ -653,6 +882,7 @@ const initApp = () => {
   setupFaqs();
   setupPricingDisplayCards();
   setupFestiveSeason();
+  setupCvModal();
 };
 
 if (document.readyState === 'loading') {
